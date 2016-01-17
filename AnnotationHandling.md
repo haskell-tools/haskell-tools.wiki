@@ -31,3 +31,24 @@ After x is removed:
 y = ()
 z = ()
 ```
+
+ - When inserting a new element the separator should be guessed
+
+```
+(x,y)
+(x, y)
+do x <- a
+   y <- b
+do x <- a; y <- b
+```
+
+Inserting a new element:
+
+```
+(x,y,z)
+(x, y, z)
+do x <- a
+   y <- b
+   z <- c
+do x <- a; y <- b, z <- c
+```
