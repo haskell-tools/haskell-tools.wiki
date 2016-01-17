@@ -1,8 +1,10 @@
 == Refactoring Tool ==
+
 - [Planned Refactorings](PlannedRefactorings)
 - [Other possible refactorings](OtherRefactorings)
 
 == Planning ==
+
  - Sprint 1: Converting GHC AST to own AST
  - Sprint 2: Annotation handling (removal and adding of elements), pretty printing
  - Sprint 2/A: Generate exports refactoring.
