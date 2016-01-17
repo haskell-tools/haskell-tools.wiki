@@ -50,5 +50,5 @@ Inserting a new element:
 do x <- a
    y <- b
    z <- c
-do x <- a; y <- b, z <- c
+do x <- a; y <- b; z <- c
 ```
