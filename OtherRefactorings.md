@@ -1,0 +1,21 @@
+Name | Description | Object | D | F | M
+--- | --- | --- | --- | --- | ---
+Name suggestion | suggest the use of camel case
+If to guard | `yes x y = if a then b else if c then d else e` => `yes x y ; | a = b ; | c = d ; | otherwise = e`
+To list expression | `1:2:[]` => `[1,2]` | an expression
+To string literal | `['a','b','c']` => `"abc"` | a list expression of char literals
+To list pattern | `f (1:2:[]) = 1` => `f [1,2]) = 1`
+To string pattern | `f ['a','b','c'] = 1` =>`f "abc" = 1`
+To cons | `[a] ++ xs` => `a : xs`, but not `ys ++ [a] ++ xs` => `ys ++ a : xs`
+To string type | `[Char]` => `String`
+Lambda to function parameter | `fun a = \x -> y`  => `fun a x = y`
+Rotate operators | `((#) x)` => `(x #)`, `(flip op x)` => ``(`op` x)``
+Lambda to operator | `\x y -> x + y` => `(+)`, `\x y -> op y x` => `flip op`, `\x -> x + y` => `(+ y)`, `\x -> op x y` => ``(`op` y)``, `\x -> y + x` => `(y +)`, `\x -> (x +)` => `(+)`
+Compress lambda | `\x -> \y -> e` => `\x y -> e`
+Remove parens | `(f x) y` => `f x y`, `(Maybe Int) -> a` => `Maybe Int -> a` in expressions and types
+Remove dollar | `e $ x` => `e x`
+Rotate parens | `(b $ c d) ++ e` => `b (c d) ++ e`
+Use fold | `f (x:xs) = negate x + f xs ; f [] = 0` => `f xs = foldr ((+) . negate) 0 xs`, `f [] y = y; f (x:xs) y = f xs $ g x y` => `f xs y = foldl (flip g) y xs`
+Use map | `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
+Use foldM | `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
+Remove return | `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
