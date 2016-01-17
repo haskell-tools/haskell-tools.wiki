@@ -1,6 +1,6 @@
 ## Refactoring Tool
 
-- [Planned Refactorings](PlannedRefactorings)
+- [Planned refactorings](PlannedRefactorings)
 - [Other possible refactorings](OtherRefactorings)
 
 ## Planning
