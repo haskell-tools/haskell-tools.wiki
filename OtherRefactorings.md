@@ -1,58 +1,46 @@
-Name | Description | Object | D | F | M
---- | --- | --- | --- | --- | ---
-Rename | Renames a function, datatype, module, ... | Name | 4 | 10 | 3
-Move | Puts declaration into another module
-Swap arguments | Reorders arguments
-Float local binding | Moves the binding to an outer level
-Extract local binding | Creates a local binding for all occurrence of an expression | Expression | 3 | 6 | 2
-Extract top-level binding | Creates a top-level binding for all occurrence of an expression | Expression
-Introduce parameter | Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method | Expression | 4 | 5 | 5
-Introduce parameter object | Creates a datatype to represent all occurrence of the given parameters | Parameter patterns | 4 | 5 | 5
-Introduce type parameter | 
-Generate exports |
-Generate type signature |
-Organize imports |
-Organize extensions |
-Organize definitions |
-Qualify import |
-Extract datatype |
-Eta-reduce | In functions and lambdas
-Inline | Performs beta-reduction
-data to newtype |
-Normal constructor to record |
-ADT to GADT |
-Lambdacase | Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
-Convert to do notation |
-Convert to monad operators |
-Match on | Generates each function match from a parameter
-Switch on | Creats a case expression around an expression
-Export definition |
-Propagate variable through function calls |
-Introduce monad to function calls |
-Prefix to infix |
-Introduce Reader | Introduces a reader monad to access a given parameter
-Generate Functor, Applicative instances | 
+## Refactorings
 
-## From hlint
+**Introduce parameter**: Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method
+**Introduce parameter object**: Creates a datatype to represent all occurrence of the given parameters
+**Introduce type parameter**
+**Organize definitions**
+**Qualify import**
+**Extract datatype**
+**Eta-reduce**: In functions and lambdas
+**Inline**: Performs beta-reduction
+**data to newtype**
+**Normal constructor to record**
+**ADT to GADT**
+**Lambdacase**: Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
+**Convert to do notation**
+**Convert to monad operators**
+**Match on**: Generates each function match from a parameter
+**Switch on**: Creats a case expression around an expression
+**Export definition**
+**Propagate parameter through function calls**
+**Introduce monad to function calls**
+**Prefix to infix**
+**Introduce Reader**: Introduces a reader monad to access a given parameter
+**Generate Functor, Applicative instances**
 
-Name | Description | Object | D | F | M
---- | --- | --- | --- | --- | ---
-Name suggestion | suggest the use of camel case
-If to guard | `yes x y = if a then b else if c then d else e` => `yes x y ; | a = b ; | c = d ; | otherwise = e`
-To list expression | `1:2:[]` => `[1,2]` | an expression
-To string literal | `['a','b','c']` => `"abc"` | a list expression of char literals
-To list pattern | `f (1:2:[]) = 1` => `f [1,2]) = 1`
-To string pattern | `f ['a','b','c'] = 1` =>`f "abc" = 1`
-To cons | `[a] ++ xs` => `a : xs`, but not `ys ++ [a] ++ xs` => `ys ++ a : xs`
-To string type | `[Char]` => `String`
-Lambda to function parameter | `fun a = \x -> y`  => `fun a x = y`
-Rotate operators | `((#) x)` => `(x #)`, `(flip op x)` => ``(`op` x)``
-Lambda to operator | `\x y -> x + y` => `(+)`, `\x y -> op y x` => `flip op`, `\x -> x + y` => `(+ y)`, `\x -> op x y` => ``(`op` y)``, `\x -> y + x` => `(y +)`, `\x -> (x +)` => `(+)`
-Compress lambda | `\x -> \y -> e` => `\x y -> e`
-Remove parens | `(f x) y` => `f x y`, `(Maybe Int) -> a` => `Maybe Int -> a` in expressions and types
-Remove dollar | `e $ x` => `e x`
-Rotate parens | `(b $ c d) ++ e` => `b (c d) ++ e`
-Use fold | `f (x:xs) = negate x + f xs ; f [] = 0` => `f xs = foldr ((+) . negate) 0 xs`, `f [] y = y; f (x:xs) y = f xs $ g x y` => `f xs y = foldl (flip g) y xs`
-Use map | `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
-Use foldM | `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
-Remove return | `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
+## Quick fixes
+
+**To camel case**: Renames the declaration to camel case
+**If to guard**: `yes x y = if a then b else if c then d else e` => `yes x y ; | a = b ; | c = d ; | otherwise = e`
+**To list expression**: `1:2:[]` => `[1,2]` | an expression
+**To string literal**: `['a','b','c']` => `"abc"` | a list expression of char literals
+**To list pattern**: `f (1:2:[]) = 1` => `f [1,2] = 1`
+**To string pattern**: `f ['a','b','c'] = 1` =>`f "abc" = 1`
+**To cons**: `[a] ++ xs` => `a : xs`, but not `ys ++ [a] ++ xs` => `ys ++ a : xs`
+**To string type**: `[Char]` => `String`
+**Lambda to function parameter**: `fun a = \x -> y`  => `fun a x = y`
+**Rotate operators**: `((#) x)` => `(x #)`, `(flip op x)` => ``(`op` x)``
+**Lambda to operator**: `\x y -> x + y` => `(+)`, `\x y -> op y x` => `flip op`, `\x -> x + y` => `(+ y)`, `\x -> op x y` => ``(`op` y)``, `\x -> y + x` => `(y +)`, `\x -> (x +)` => `(+)`
+**Compress lambda**: `\x -> \y -> e` => `\x y -> e`
+**Remove parens**: `(f x) y` => `f x y`, `(Maybe Int) -> a` => `Maybe Int -> a` in expressions and types
+**Remove dollar**: `e $ x` => `e x`
+**Rotate parens**: `(b $ c d) ++ e` => `b (c d) ++ e`
+**Use fold**: `f (x:xs) = negate x + f xs ; f [] = 0` => `f xs = foldr ((+) . negate) 0 xs`, `f [] y = y; f (x:xs) y = f xs $ g x y` => `f xs y = foldl (flip g) y xs`
+**Use map**: `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
+**Use foldM**: `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
+**Remove return**: `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
