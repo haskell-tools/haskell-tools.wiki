@@ -2,6 +2,7 @@
 
 - [Planned refactorings](PlannedRefactorings)
 - [Other possible refactorings](OtherRefactorings)
+- [Annotation handling](AnnotationHandling)
 
 ## Planning
 
