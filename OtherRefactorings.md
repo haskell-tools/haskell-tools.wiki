@@ -1,11 +1,12 @@
 ## Refactorings
 
 - **Introduce parameter**: Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method
-- **Introduce parameter object**: Creates a datatype to represent all occurrence of the given parameters
+- **Introduce parameter object**: Creates a datatype to represent all occurrence of the given parameters. Changes the type signature, the patterns of the binding, 
 - **Introduce type parameter**
-- **Organize definitions**
-- **Qualify import**
-- **Extract datatype**
+- **Organize definitions**: Organize definitions by minimizing the length of dependencies and upward dependencies.
+- **Qualify import**: Transform the import into qualified as a given name, and qualify all occurrence of imported definitions.
+- **Match on constructor**: Generates patterns for all bindings and case expressions to match all patterns involving the given constructor.
+- **Add new constructor parameter**: Adds a new parameter to a constructor and adds a variable binding to all patterns where the given constructor is bound.
 - **Eta-reduce**: In functions and lambdas
 - **Inline**: Performs beta-reduction
 - **data to newtype**
