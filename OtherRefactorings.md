@@ -9,18 +9,17 @@
 - **Add new constructor parameter**: Adds a new parameter to a constructor and adds a variable binding to all patterns where the given constructor is bound.
 - **Eta-reduce**: In functions and lambdas
 - **Inline**: Removes a definition and replaces its usage with its body (parameters are converted to lambda arguments). Then performs the beta reduction if possible.
-- **Normal constructor to record**
-- **ADT to GADT**
+- **Normal constructors to record**: Converts all constructors of a type to record format.
+- **ADT to GADT**: Converts type definition from ADT to GADT format
 - **Lambdacase**: Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
-- **Convert to do notation**
-- **Convert to monad operators**
+- **Convert to do notation**: converts monad operators (`>>`,`>>=`) to do notation
+- **Convert to monad operators**: converts do notation to `>>` and `>>=` operators
 - **Match on**: Generates each function match from a parameter
 - **Switch on**: Creats a case expression around an expression
-- **Export definition**
-- **Propagate parameter through function calls**
-- **Introduce monad to function calls**
+- **Export definition**: Adds the selected definition to the exported definitions.
+- **Propagate parameter through function calls**: ???
+- **Introduce monad to function calls**: ???
 - **Introduce Reader**: Introduces a reader monad to access a given parameter
-- **Generate Functor, Applicative instances**
 
 ## Quick fixes
 
