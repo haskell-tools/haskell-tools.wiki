@@ -26,6 +26,8 @@
 
 ## Quick fixes
 
+*Question*: how can quick fixes be used for problems that cause lexical/syntactic/semantic errors?
+
 - **To camel case**: Renames the declaration to camel case
 - **If to guard**: `yes x y = if a then b else if c then d else e` => `yes x y ; | a = b ; | c = d ; | otherwise = e`
 - **To list expression**: `1:2:[]` => `[1,2]` | an expression
