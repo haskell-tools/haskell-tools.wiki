@@ -8,8 +8,7 @@
 - **Match on constructor**: Generates patterns for all bindings and case expressions to match all patterns involving the given constructor.
 - **Add new constructor parameter**: Adds a new parameter to a constructor and adds a variable binding to all patterns where the given constructor is bound.
 - **Eta-reduce**: In functions and lambdas
-- **Inline**: Performs beta-reduction
-- **data to newtype**
+- **Inline**: Removes a definition and replaces its usage with its body (parameters are converted to lambda arguments). Then performs the beta reduction if possible.
 - **Normal constructor to record**
 - **ADT to GADT**
 - **Lambdacase**: Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
@@ -20,7 +19,6 @@
 - **Export definition**
 - **Propagate parameter through function calls**
 - **Introduce monad to function calls**
-- **Prefix to infix**
 - **Introduce Reader**: Introduces a reader monad to access a given parameter
 - **Generate Functor, Applicative instances**
 
@@ -47,3 +45,5 @@
 - **Use map**: `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
 - **Use foldM**: `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
 - **Remove return**: `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
+- **data to newtype**: Convert data to newtype when it has only one constructor with only one field
+- **Prefix to infix**: Convert the prefix usage of a binary operator to infix usage
