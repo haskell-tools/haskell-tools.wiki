@@ -4,6 +4,7 @@
 - **Introduce parameter object**: Creates a datatype to represent all occurrence of the given parameters. Changes the type signature, the patterns of the binding, 
 - **Introduce type parameter**
 - **Organize definitions**: Organize definitions by minimizing the length of dependencies and upward dependencies.
+- **Organize patterns**: Organize pattern matches in a fix order. Order: parameters/fields bound (from first to last), constructor index, values of literals. Ordering should match the default generated version of Ord. Unnecessary patterns are removed.
 - **Qualify import**: Transform the import into qualified as a given name, and qualify all occurrence of imported definitions.
 - **Match on constructor**: Generates patterns for all bindings and case expressions to match all patterns involving the given constructor.
 - **Add new constructor parameter**: Adds a new parameter to a constructor and adds a variable binding to all patterns where the given constructor is bound.
