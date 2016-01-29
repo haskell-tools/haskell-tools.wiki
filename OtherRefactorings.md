@@ -1,3 +1,5 @@
+Possible source: [A Catalogue of Functional Refactorings](https://www.cs.kent.ac.uk/projects/refactor-fp/publications/refactoring-draft-catalogue.pdf)
+
 ## Refactorings
 
 - **Introduce parameter**: Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method
