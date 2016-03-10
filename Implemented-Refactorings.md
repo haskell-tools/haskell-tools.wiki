@@ -1,4 +1,5 @@
-== Organize Imports ==
+Organize Imports
+-----------------
 
  - Sort the imports in alphabetical order
  - If there is a list of explicitly imported members, filter out the elements in the list that are not actually used
