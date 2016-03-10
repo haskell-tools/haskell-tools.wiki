@@ -1,5 +1,6 @@
 ## Refactoring Tool
 
+- [Implemented Refactorings](Implemented-Refactorings)
 - [Planned refactorings](PlannedRefactorings)
 - [Other possible refactorings](OtherRefactorings)
 - [Annotation handling](AnnotationHandling)
