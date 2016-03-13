@@ -1,3 +1,5 @@
+Comment handling
+----------------
 
  - When a list element is removed, the previous original code is removed.
 
@@ -31,6 +33,29 @@ After x is removed:
 y = ()
 z = ()
 ```
+
+ - Comments starting with the `^` character belong to the previous commented element. 
+
+```
+x = ()
+y = ()
+-- ^ y is a good function
+-- z is a good function too
+z = ()
+```
+
+After y is removed:
+
+```
+x = ()
+-- z is a good function too
+z = ()
+```
+
+Commented elements: modules, definitions, class members, constructors, record fields, function arguments (these are the things that can have attached haddock documentation)
+
+Separators and list handling
+----------------------------
 
  - When inserting a new element the separator should be guessed
 
