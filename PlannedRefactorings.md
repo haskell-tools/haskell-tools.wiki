@@ -11,7 +11,7 @@ f b a = (a,b)
 g = map (\x -> f x 3) [1,2,3]
 ```
 
- - **Float local bindings**: `floatBinding :: Selector Binding -> Refactoring ()`. *Selection*: A local binding in a where case. *Operation*: If the binding that is the container of the selected binding is a local binding than the selected binding will be moved into its container as a local binding. Otherwise it will become a top-level binding. *Postcheck*: No name collosion arise in the scope where the binding is moved to. *Used semantic queries*: get all names in scope. 
+ - **Float local bindings**: `floatBinding :: Selector Binding -> Refactoring ()`. *Selection*: A top-level binding, or local binding in a let or where clause. *Operation*: Moves the local binding into the given scope. Only those scopes can be selected where all the uses of the binding are in scope. *Postcheck*: No name collosion arise in the scope where the binding is moved to. *Used semantic queries*: get all names in scope. 
  - **Extract binding**: `extractBinding :: Selector Expression -> String -> Refactoring Binding`. *Selection*: An expression that is not a simple identifier. *Operation*: Creates a local function thats body is the selected expression. All local definitions used in the expression will become parameters of the function. Replaces the selected expression with an invocation of the created function, giving all the required arguments. *Postcheck*: The introduced binding does not cause a top-level name collosion. *Further enchancements*: Replace all subexpressions that is identical except the parameters. *Used semantic queries*: get all names in scope. *Note*: extract top level binding is extract binding followed by floating to top level.
 
 ```
