@@ -6,3 +6,4 @@ To write the refactorings, it is possible to use [uniplate](http://hackage.haske
 
 As far as I know, HaRe, the most sophisticated Haskell refactoring tool works by analyzing the syntax tree, but instead of modifying and pretty printing it, it modifies the token stream instead.
 
+![architecture of haskell-tools](https://drive.google.com/file/d/0B_zgplX10IP1bXBUVzdKMjFUSzg/view?usp=sharing)
