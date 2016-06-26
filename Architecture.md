@@ -4,6 +4,6 @@ The ht-refact tool works in a purely AST-based way. The traditional problem with
 
 To write the refactorings, it is possible to use [uniplate](http://hackage.haskell.org/package/uniplate) as well as a lens-like library [references](https://github.com/nboldi/references).
 
-As far as I know, HaRe, the most sophisticated Haskell refactoring tool works by analyzing the syntax tree, but instead of modifying and pretty printing it, it modifies the token stream instead.
+The most standard Haskell refactoring tool works by mapping source ranges to source related information by processing GHC's API annotations. After the transformation had been done the modified source is generated from these annotations and the modified syntax tree. This is supported by the [ghc-exactprint] (https://github.com/alanz/ghc-exactprint) package.
 
 [[https://github.com/haskell-tools/haskell-tools/blob/master/documentation/haskell_tools_architecture.png]]
