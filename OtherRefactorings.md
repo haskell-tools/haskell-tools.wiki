@@ -1,6 +1,6 @@
 Possible source: [A Catalogue of Functional Refactorings](https://www.cs.kent.ac.uk/projects/refactor-fp/publications/refactoring-draft-catalogue.pdf)
 
-## Refactorings
+## Assorted refactorings
 
 - **Introduce parameter**: Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method
 - **Introduce parameter object**: Creates a datatype to represent all occurrence of the given parameters. Changes the type signature, the patterns of the binding, 
@@ -8,21 +8,35 @@ Possible source: [A Catalogue of Functional Refactorings](https://www.cs.kent.ac
 - **Organize definitions**: Organize definitions by minimizing the length of dependencies and upward dependencies.
 - **Organize patterns**: Organize pattern matches in a fix order. Order: parameters/fields bound (from first to last), constructor index, values of literals. Ordering should match the default generated version of Ord. Unnecessary patterns are removed.
 - **Qualify import**: Transform the import into qualified as a given name, and qualify all occurrence of imported definitions.
-- **Match on constructor**: Generates patterns for all bindings and case expressions to match all patterns involving the given constructor.
 - **Add new constructor parameter**: Adds a new parameter to a constructor and adds a variable binding to all patterns where the given constructor is bound.
 - **Eta-reduce**: In functions and lambdas
 - **Inline**: Removes a definition and replaces its usage with its body (parameters are converted to lambda arguments). Then performs the beta reduction if possible.
 - **Normal constructors to record**: Converts all constructors of a type to record format.
-- **ADT to GADT**: Converts type definition from ADT to GADT format
-- **Lambdacase**: Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
-- **Convert to do notation**: converts monad operators (`>>`,`>>=`) to do notation
-- **Convert to monad operators**: converts do notation to `>>` and `>>=` operators
+- **Export definition**: Adds the selected definition to the exported definitions.
+
+## Complex
+
+- **Introduce Reference/Lens**: A data structure must be selected. Converts the data structure by prepending each record name with an underscore. Adds the TH call to generate references/lenses. Replaces each application of the field to a getter call and each record update with a setter/updater call. Simplifies the result if other reference/lens operations are already present (`(^. x) . start` becomes `(^. x&start)`), or in case of monadic operations needed.
+
+## Transformations of the call chain
+- **Introduce Writer**: Converts the parameter that is used to collect arguments into a writer.
+- **Introduce State**: Converts a parameter that is used to propagate state into a state monad.
+- **Introduce Reader**: Introduces a reader monad to access a given parameter
+- **Add restriction**: Adds a restriction to the context of the current function call. Propagates to each caller function. (Zoli)
+- **Remove restriction**: Removesa restriction from the context of the current function call. Propagates to each caller function. (Zoli)
+- **Propagate parameter through function calls**: ???
+
+## Source code generation
 - **Match on**: Generates each function match from a parameter
 - **Switch on**: Creats a case expression around an expression
-- **Export definition**: Adds the selected definition to the exported definitions.
-- **Propagate parameter through function calls**: ???
-- **Introduce monad to function calls**: ???
-- **Introduce Reader**: Introduces a reader monad to access a given parameter
+
+## Simple syntactic operations
+
+- **Convert to do notation**: converts monad operators (`>>`,`>>=`) to do notation
+- **Convert to monad operators**: converts do notation to `>>` and `>>=` operators
+- **ADT to GADT**: Converts type definition from ADT to GADT format
+- **Lambdacase**: Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
+
 
 ## Quick fixes
 
