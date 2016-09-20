@@ -1,1 +1,1 @@
-- [A pure syntactic transformation](Tutorials-IfToGuards)
+- [A pure syntactic transformation](https://github.com/haskell-tools/haskell-tools/wiki/Tutorials:-transforming-if-expressions-to-guards)
