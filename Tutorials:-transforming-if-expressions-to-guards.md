@@ -59,7 +59,7 @@ In our representation, bindings come in two flavors: `SimpleBind`s have a patter
 
 ### Transform simple bindings
 
-First we use the `e` function to match the kind of simple definition we want to transform: `(e -> SimpleBind (e -> VarPat name) (e -> UnguardedRhs (e -> If pred thenE elseE)) locals)`. The we construct the transformed binding using function from the `Gen` module: `mkFunctionBind [mkMatch (mkNormalMatchLhs name []) (createSimpleIfRhss pred thenE elseE) (locals ^. annMaybe) ]`. Here `createSimpleIfRhss` defines two guarded right-hand-sides. We will reuse this definitions when dealing with function bindings.
+First we use the `e` function to match the kind of simple definition we want to transform: `(e -> SimpleBind (e -> VarPat name) (e -> UnguardedRhs (e -> If pred thenE elseE)) locals)`. The we construct the transformed binding using function from the [`Gen` modules](https://github.com/haskell-tools/haskell-tools/tree/master/src/ast-gen/Language/Haskell/Tools/AST/Gen): `mkFunctionBind [mkMatch (mkNormalMatchLhs name []) (createSimpleIfRhss pred thenE elseE) (locals ^. annMaybe) ]`. Here `createSimpleIfRhss` defines two guarded right-hand-sides. We will reuse this definitions when dealing with function bindings.
 
 ```
 createSimpleIfRhss :: Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage -> Ann Rhs dom SrcTemplateStage
@@ -90,4 +90,19 @@ Now the last thing to do is to create a simple wrapper for our refactoring and t
 
 ```
 tryItOut moduleName sp = tryRefactor (localRefactoring $ ifToGuards (readSrcSpan (toFileName "." moduleName) sp)) moduleName
+```
+
+Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project. `readSrcSpan` is a utility function that creates a source range from a string like "3:1-3:20", so it goes from the first character of the 3rd row to the 20th character of the 3rd row. `toFileName` transforms a module name into the name of the corresponding `.hs` file.
+
+After that evaluating `tryItOut "Test" "3:1-3:33"` will perform the transformation, and print the result:
+```
+module Test where
+
+max a b = if a > b then a else b
+```
+```
+module Test where
+
+max a b | a > b = a
+        | otherwise = b
 ```
