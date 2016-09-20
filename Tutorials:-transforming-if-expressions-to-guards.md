@@ -39,9 +39,11 @@ import Data.Generics.Uniplate.Data
 
 ## Entry point
 
-Now create the main entry point of the refactoring. The refactoring has one parameter, the current selection, and it only affects one module, so it will be a local refactoring. So its signature will be the following: `ifToGuards :: Domain dom => RealSrcSpan -> LocalRefactoring dom`. The domain (the semantic information contained in the AST) is irrelevant in this transformation, so we will only constrain it to be a correct `Domain`. This `ifToGuards` function will be the only definitions in this module that will be exported.
+Now create the main entry point of the refactoring. The refactoring has one parameter, the current selection, and it only affects one module, so it will be a local refactoring. So its signature will be the following: `ifToGuards :: Domain dom => RealSrcSpan -> LocalRefactoring dom`.
 
-The refactoring will not change the whole module, just the part of it that is the selected binding. So we need to direct our refactoring to this part. To do this we use the `nodesContaining` reference is defined using uniplate and accesses all parts of the AST that contain the selected range. To use this reference we apply the `.-` operator. This operator applies a pure function to the part of the AST that is selected by the given reference. So the definition of `ifToGuards` will be:
+The [AST domain](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain) (the semantic information contained in the AST) is irrelevant in this transformation, so we will only constrain the `dom` type parameter to be a correct `Domain`. This `ifToGuards` function will be the only definitions in this module that will be exported.
+
+The refactoring will not change the whole module, just the part of it that is the selected binding. So we need to direct our refactoring to this part. To do this we use the `nodesContaining` reference is defined using uniplate and accesses all parts of the AST that contain the selected range. To use this reference we apply the [`.-` operator](http://hackage.haskell.org/package/references-0.3.2.0/docs/Control-Reference-Operators.html#v:.-45-). This operator applies a pure function to the part of the AST that is selected by the given reference. So the definition of `ifToGuards` will be:
 
 ```
 ifToGuards sp = return . (nodesContaining sp .- ifToGuards')
@@ -51,7 +53,7 @@ ifToGuards sp = return . (nodesContaining sp .- ifToGuards')
 
 The function that transforms bindings is a simple one: `ifToGuards' :: Ann ValueBind dom SrcTemplateStage -> Ann ValueBind dom SrcTemplateStage`
 
-Since the AST contains additional information we should define a short method to select the actual elements in the tree. This could be done simply, using the `element` reference. We use the `^.` operator to get the element selected by the reference: `e = (^. element)`. So `e` will be the function that gets the concrete AST element from the annotated one. We will use it as a view pattern.
+Since the AST contains additional information we should define a short method to select the actual elements in the tree. This could be done simply, using the `element` reference. We use the [`^.` operator](http://hackage.haskell.org/package/references-0.3.2.0/docs/Control-Reference-Operators.html#v:-94-.) to get the element selected by the reference: `e = (^. element)`. So `e` will be the function that gets the concrete AST element from the annotated one. We will use it as a view pattern.
 
 In our representation, bindings come in two flavors: `SimpleBind`s have a pattern on the left hand side. `FunBind`s have several `Match` parts, that represent possible pattern matches.
 
