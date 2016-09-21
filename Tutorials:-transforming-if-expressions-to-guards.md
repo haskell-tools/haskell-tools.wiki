@@ -21,7 +21,7 @@ max a b | a > b = a
 
 First create a new module for our refactoring. Lets place it next to the ones that are already implemented and call it `Language.Haskell.Tools.Refactor.IfToGuards`. We will use the `RankNTypes`, `FlexibleContexts` and `ViewPatterns` language extensions.
 
-From Haskell-Tools import the AST representation, the code generate and the utilities for refactoring:
+From Haskell-Tools import the AST representation, the code generation and the utility modules for refactoring:
 
 ```
 import Language.Haskell.Tools.AST
@@ -83,7 +83,6 @@ trfRhs e = e -- don't transform already guarded right-hand sides to avoid multip
 To try out our new refactoring we first need to import a few elements for a wrapper method:
 ```
 import Language.Haskell.Tools.Refactor
-import Language.Haskell.Tools.Debug
 ```
 
 Now the last thing to do is to create a simple wrapper for our refactoring and try it out:
@@ -92,7 +91,7 @@ Now the last thing to do is to create a simple wrapper for our refactoring and t
 tryItOut moduleName sp = tryRefactor (localRefactoring $ ifToGuards (readSrcSpan (toFileName "." moduleName) sp)) moduleName
 ```
 
-Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project. `readSrcSpan` is a utility function that creates a source range from a string like "3:1-3:20", so it goes from the first character of the 3rd row to the 20th character of the 3rd row. `toFileName` transforms a module name into the name of the corresponding `.hs` file.
+Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs#L56) takes a refactoring that is defined on one module and makes it possible to use it on a whole project. [`readSrcSpan`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor.hs#L173) is a utility function that creates a source range from a string like "3:1-3:20", so it goes from the first character of the 3rd row to the 20th character of the 3rd row. [`toFileName`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor.hs#L104) transforms a module name into the name of the corresponding `.hs` file.
 
 After that evaluating `tryItOut "Test" "3:1-3:33"` will perform the transformation, and print the result:
 ```
