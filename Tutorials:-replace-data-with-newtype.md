@@ -34,9 +34,11 @@ We pattern match on the AST to find out if it is a data definition, and then use
 ```
 changeDeclaration (Ann a dd@(DataDecl {})) 
   | annLength (_declCons dd) == 1 
-      && annLength (_conDeclArgs (_element (_annListElems (_declCons dd) !! 0))) == 1
+      && (annLength $ _conDeclArgs $ _element $ head $ _annListElems $ _declCons dd) == 1
   = Ann a dd{ _declNewtype = mkNewtypeKeyword }
 ```
+The `_declCons` gets a list of constructors. Actually this list is also annotated. `annLength` is a simple length on `AnnList`.
+The `_annListElems` gets the list of annotated AST elements from the annotated list, and `element` gets a normal element from the annotated element.
 
 For each other declaration we use a default case that does not change the code:
 
@@ -55,7 +57,8 @@ import Language.Haskell.Tools.Refactor
 Now the last thing to do is to create a simple wrapper for our refactoring and try it out:
 
 ```
-tryItOut moduleName = tryRefactor (localRefactoring dataToNewtype) moduleName
+tryItOut :: String -> IO String
+tryItOut fileNameOfModule = tryRefactor (localRefactoring dataToNewtype) fileNameOfModule
 ```
 
 Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project.
