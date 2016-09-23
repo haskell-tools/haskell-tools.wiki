@@ -57,7 +57,7 @@ import Language.Haskell.Tools.Refactor
 Now the last thing to do is to create a simple wrapper for our refactoring and try it out:
 
 ```
-tryItOut :: String -> IO String
+tryItOut :: String -> IO ()
 tryItOut fileNameOfModule = tryRefactor (localRefactoring dataToNewtype) fileNameOfModule
 ```
 
