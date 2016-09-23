@@ -21,6 +21,7 @@ dataToNewtype (Ann mi mod@(Module { _modDecl = AnnList li ls }))
   = return (Ann mi mod { _modDecl = AnnList li (map dataToNewtype' ls) })
 
 ```
+Naturally the list of declarations(`_modDecl`) is also an annotated element in AST that is called `AnnList`.
 
 The constructors and fields used here are part of the representation in the [ast package](https://github.com/haskell-tools/haskell-tools/tree/master/src/ast/Language/Haskell/Tools/AST)
 
