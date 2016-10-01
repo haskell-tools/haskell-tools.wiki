@@ -14,7 +14,7 @@ import Language.Haskell.Tools.Refactor.RefactorBase
 
 ## Entry point
 
-Now create the main entry point of the refactoring. The refactoring only affects one module, so it will be a local refactoring. So its signature will be the following: `dataToNewtype :: Domain dom => LocalRefactoring dom`. The [`dom` parameter](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain) is not important now. A local refactoring is a monadic function that transforms a module(Annotated version of a Module that means `Ann moduleInfo module`). So we can pattern-match on the module, get all the declarations and map the `changeDeclaration` on each one.
+Now create the main entry point of the refactoring. The refactoring only affects one module, so it will be a local refactoring(That means, the target of refactoring is only a Module). So its signature will be the following: `dataToNewtype :: Domain dom => LocalRefactoring dom`. The [`dom` parameter](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain) is not important now. A local refactoring is a monadic function that transforms a module(Annotated version of a Module that means `Ann moduleInfo module`). So we can pattern-match on the module, get all the declarations and map the `changeDeclaration` on each one.
 
 ```
 dataToNewtype (Ann mi mod@(Module { _modDecl = AnnList li ls })) 
