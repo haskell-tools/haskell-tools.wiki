@@ -27,7 +27,7 @@ The constructors and fields used here are part of the representation in the [ast
 
 ## Transform declarations
 
-The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `changeDeclaration' :: Ann Decl dom SrcTemplateStage -> Ann Decl dom SrcTemplateStage`
+The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `dataToNewtype' :: Ann Decl dom SrcTemplateStage -> Ann Decl dom SrcTemplateStage`
 
 We pattern match on the AST to find out if it is a data definition, and then use a guard to only transform suitable data definitions:
 
