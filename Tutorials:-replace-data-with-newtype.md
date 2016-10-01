@@ -32,7 +32,7 @@ The function that transforms bindings is a simple one, it transforms one declara
 We pattern match on the AST to find out if it is a data definition, and then use a guard to only transform suitable data definitions:
 
 ```
-changeDeclaration (Ann a dd@(DataDecl {})) 
+dataToNewtype' (Ann a dd@(DataDecl {})) 
   | annLength (_declCons dd) == 1 
       && (annLength $ _conDeclArgs $ _element $ head $ _annListElems $ _declCons dd) == 1
   = Ann a dd{ _declNewtype = mkNewtypeKeyword }
@@ -43,7 +43,7 @@ The `_annListElems` gets the list of annotated AST elements from the annotated l
 For each other declaration we use a default case that does not change the code:
 
 ```
-changeDeclaration decl = decl
+dataToNewtype' decl = decl
 ```
 
 
