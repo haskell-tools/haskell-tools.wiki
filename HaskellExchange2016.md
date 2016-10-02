@@ -9,30 +9,35 @@ First part
  - Replace every occurrence of this pattern in the selection.
 
 ```
-module Test where
-
 x = f (g 1)
 x2 = f (f (g 2))
+```
+when the whole right-hand sides are selected will be
+```
+x = f $ g 1
+x2 = f $ f $ g 2
 ```
 
 Second part
 ---------------
 
-Problem:
+There is a problem with our last approach. When the function application is part of an infix expression, introducing the dollar operator changes the syntax.
+
 ```
 x3 = f (g 3) + 3
 x4 = 3 + f (g 4)
 ```
 
-Solution: 
- - Introduce a state monad to the transformation.
- - When transforming `f (g 3)` store the location of the function or the argument to be able to identify the expressions we generated.
- - After the transformation, run a second pass. We have to check infix expressions. If we find one, we should put each side into parentheses if they were transformed.
+To solve this problem, we must
+ - Introduce a state monad to the transformation, storing a list of source ranges (`SrcSpan`s).
+ - When transforming `f (g 3)` store the location of the function or the argument to be able to identify the generated expression later.
+ - After the transformation, run a second pass. We have to check infix expressions. If we find one, we should put each side into parentheses if they were transformed (if they are in the state).
 
 Third part
 -------------
 
-Problem:
+If a different operator with 0 precedence is used inside the function argument (and it is not left-associative), in the result there will be a conflict between the two operators.
+
 ```
 ($$) :: (a -> b) -> a -> b
 f $$ a = f a
@@ -42,14 +47,15 @@ infixl 0 $$
 x5 = f (g $$ 1)
 ```
 
-Solution:
   - In case when there is an infix expression inside the parentheses, we first check that it has greater precedence than `$`.
+  - To do this we must access the fixity of the operator. Missing fixity might mean locally defined operator, so we must also stop the refactoring in that case.
 
 
 Fourth part
 -----------------
 
-Problem:
+The programmer may use the `NoImplicitPrelude` extension to explicitely select the definitions that are used from Prelude. In this case the compiler will not found the definition of `$`, so we must import it. Fortunately we can do it with Haskell-tools refactor monad support.
+
 ```
 {-# LANGUAGE NoImplicitPrelude #-}
 module Test where
@@ -62,6 +68,11 @@ x = f (g 1)
 x2 = f (f (g 2))
 ```
 
-Solution:
+Steps to solve this:
   - Introduce the LocalRefactor monad to the transformation.
-  - Use `referenceOperator` to insert an operator and make sure that it is in scope.
+  - Use `referenceOperator` monadic function to insert an operator and make sure that it is imported.
+
+Finishing touches
+--------------------
+
+Use scope information to check that `$` is not shadowed by a local definition.
