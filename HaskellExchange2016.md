@@ -23,6 +23,7 @@ Preparation
 ```
 import Language.Haskell.Tools.AST
 import Language.Haskell.Tools.AST.Gen
+import Language.Haskell.Tools.AST.PrettyPrint
 import Language.Haskell.Tools.Refactor
 import Language.Haskell.Tools.Refactor.RefactorBase
 ```
