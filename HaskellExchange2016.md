@@ -59,6 +59,7 @@ helloExpr :: Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage
 helloExpr e = trace ("\n### Hello: " ++ prettyPrint e) $ e
 ```
 
+**TODO: usage**
 
 First part
 ----------------
