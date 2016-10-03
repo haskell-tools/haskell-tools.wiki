@@ -1,12 +1,7 @@
 Workshop example
 ===============
 
-First part
-----------------
-
- - Create a new module for a refactoring.
- - Replace function application on a parenthesized expression with the use of the `$` operator.
- - Replace every occurrence of this pattern in the selection.
+The task is to create a refactoring that replaces the selected function application using the dollar operator.
 
 ```
 x = f (g 1)
@@ -17,6 +12,58 @@ when the whole right-hand sides are selected will be
 x = f $ g 1
 x2 = f $ f $ g 2
 ```
+
+Preparation
+-----------------
+
+ - Install haskell-tools-refactor with cabal
+ - Create a new module for a refactoring.
+ - We will need the following modules from Haskell-tools
+
+```
+import Language.Haskell.Tools.AST
+import Language.Haskell.Tools.AST.Gen
+import Language.Haskell.Tools.Refactor
+import Language.Haskell.Tools.Refactor.RefactorBase
+```
+
+ - And also a few modules from GHC:
+
+```
+import GHC
+import Id as GHC
+import SrcLoc
+import PrelNames
+import Outputable
+import BasicTypes as GHC
+import MkId as GHC
+```
+
+ - And some common utility modules:
+
+```
+import Control.Reference hiding (element)
+import Data.Generics.Uniplate.Data
+```
+
+Start from this HelloWorld example that greets all subexpressions:
+
+```
+tryOutHello moduleName sp = tryRefactor (localRefactoring $ helloRefactor (readSrcSpan (toFileName "." moduleName) sp)) moduleName
+
+helloRefactor :: Domain dom => RealSrcSpan -> LocalRefactoring dom
+helloRefactor sp = return . (nodesContained sp .- helloExpr)
+
+helloExpr :: Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage
+helloExpr e = trace ("\n### Hello: " ++ prettyPrint e) $ e
+```
+
+
+First part
+----------------
+
+ - Replace function application on a parenthesized expression with the use of the `$` operator.
+ - Replace every occurrence of this pattern in the selection.
 
 Second part
 ---------------
