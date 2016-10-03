@@ -70,7 +70,7 @@ First part
 Second part
 ---------------
 
-There is a problem with our last approach. When the function application is part of an infix expression, introducing the dollar operator changes the syntax.
+There is a problem with our last approach. When the function application is part of an infix expression, introducing the dollar operator changes the meaning of the expression.
 
 ```
 x3 = f (g 3) + 3
