@@ -88,7 +88,7 @@ Create the basic transformation
 
  - Create a simple helper function to use as view pattern for accessing unannotated AST elements: `e = (^. element)`
  - Match a pattern for function application on a parenthesized expression
- - As a result, create an unqualified `$` operator and wrap it in an `InfixApp`. Use functions from the `Expr` and `Base` modules from `AST.Gen`.
+ - As a result, create an unqualified `$` operator and wrap it in an `InfixApp`. Use functions from the `Expr` and `Base` modules from `AST.Gen`. Tip: generator functions have the `mk` prefix.
  - As a default case, we should return the expression unchanged. 
 
 Trying this out with our Test.hs should result in a transformed expression:
@@ -134,32 +134,49 @@ import PrelInfo (wiredInIds)
 Transforming part of an infix expression
 --------------------------------------------
 
-When the function application is part of an infix expression, introducing the dollar operator changes the meaning of the expression (`f (g 3) + 3` is not the same as `f $ g 3 + 3`).
+When the function application is part of an infix expression, introducing the dollar operator changes the meaning of the expression (`f (g 3) + 3` is not the same as `f $ g 3 + 3`). Use the following example:
+
+```
+module Test3 where
+
+f = id
+g = id
+
+x = f (g 2) + 3
+```
 
 To solve this problem, we must
- - Introduce a state monad to the transformation, storing a list of source ranges (`SrcSpan`s).
- - When transforming `f (g 3)` store the location of the function or the argument to be able to identify the generated expression later.
- - After the transformation, run a second pass. We have to check infix expressions. If we find one, we should put each side into parentheses if they were transformed (if they are in the state).
+ - Introduce a state monad to the transformation, storing a list of source ranges (`SrcSpan`s). Use the `LocalRefactorT` monad transformer to add `State` to the monadic computation.
+ - When transforming `f (g 3)`, store the location of the argument to be able to identify the generated expression later. Use `getRange` to get the source range of an annotated AST element.
+ - After the transformation, run a second pass, that is not limited to the selected range: `biplateRef !~ parenExpr @dom`
+ - In the `parenExpr` function we have to find infix expressions thats left or right-hand side have been transformed by the earlier pass. We can identify the transformed expressions from the ranges of their right-hand side (what was the argument of the function application before transformed).
+ - We must wrap these sides into parentheses with the `Paren` element. Use the generator function as done earlier.
 
 Checking for another similar operator
 ---------------------------------------
 
-If a different operator with 0 precedence is used inside the function argument (and it is not left-associative), in the result there will be a conflict between the two operators.
+If a different operator with 0 precedence is used inside the function argument (and it is not left-associative), in the result there will be a conflict between the two operators. So if for example `$$` is such an operator, we cannot perform the transformation on `f (g $$ 1)`. Use the following test file:
 
 ```
+module Test4 where
+
 ($$) :: (a -> b) -> a -> b
 f $$ a = f a
 
+f = id
+g = id
+
 infixl 0 $$
 
-x5 = f (g $$ 1)
+x = f (g $$ 1)
 ```
 
-  - In case when there is an infix expression inside the parentheses, we first check that it has greater precedence than `$`.
-  - To do this we must access the fixity of the operator. Missing fixity might mean locally defined operator, so we must also stop the refactoring in that case.
+  - We will match on the case when there is an infix expression inside the parentheses.
+  - First we check if the operator is really `$` (because multiple `$` operators can be used), we access the unique name of the operator using `semanticsName`. Please keep in mind that the unique name is not associated with the operator but the `QualifiedName` inside.
+  - Even if the operator is not `$`, it may have a nonzero precedence, so the transformation can continue. Use the `semanticsFixity` function to access fixity information. (The result will be of GHC's `Fixity` type). Missing fixity might mean locally defined operator, so we must also stop the refactoring in that case.
+  - If the operator is not `$` and don't have a nonzero precedence, we should return the result unchanged.
 
-
-Finishing touches
---------------------
+Individual exercise: One extra check
+---------------------------------------
 
 Use scope information to check that `$` is not shadowed by a local definition.
