@@ -179,7 +179,7 @@ x = f (g $$ 1)
   - If the operator is not `$` and don't have a nonzero precedence, we should return the result unchanged.
   - We also need to add two new domain constraints: `HasFixityInfo dom, HasNameInfo dom`
 
-Individual exercises
----------------------------------------
+Homework
+------------
 
  - Use scope information to check that `$` is not shadowed by a local definition.
