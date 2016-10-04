@@ -151,6 +151,7 @@ To solve this problem, we must
  - After the transformation, run a second pass, that is not limited to the selected range: `biplateRef !~ parenExpr @dom`
  - In the `parenExpr` function we have to find infix expressions thats left or right-hand side have been transformed by the earlier pass. We can identify the transformed expressions from the ranges of their right-hand side (what was the argument of the function application before transformed).
  - We must wrap these sides into parentheses with the `Paren` element. Use the generator function as done earlier.
+ - Of course if the whole expression (and not just the right side) is generated than we can leave the parens. (So `f (g (h 0))` becomes `f $ g $ h 0` rather than `f $ (g $ h 0)`)
 
 Checking for another similar operator
 ---------------------------------------
@@ -172,12 +173,13 @@ x = f (g $$ 1)
 ```
 
   - We will match on the case when there is an infix expression inside the parentheses.
+  - First we must be sure that 
   - First we check if the operator is really `$` (because multiple `$` operators can be used), we access the unique name of the operator using `semanticsName`. Please keep in mind that the unique name is not associated with the operator but the `QualifiedName` inside.
   - Even if the operator is not `$`, it may have a nonzero precedence, so the transformation can continue. Use the `semanticsFixity` function to access fixity information. (The result will be of GHC's `Fixity` type). Missing fixity might mean locally defined operator, so we must also stop the refactoring in that case.
   - If the operator is not `$` and don't have a nonzero precedence, we should return the result unchanged.
   - We also need to add two new domain constraints: `HasFixityInfo dom, HasNameInfo dom`
 
-Individual exercise: One extra check
+Individual exercises
 ---------------------------------------
 
-Use scope information to check that `$` is not shadowed by a local definition.
+ - Use scope information to check that `$` is not shadowed by a local definition.
