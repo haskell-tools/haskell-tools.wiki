@@ -17,39 +17,23 @@ Preparation
 -----------------
 
  - Install haskell-tools-refactor with cabal
- - Create a new module for a refactoring.
- - We will need the following modules from Haskell-tools
+ - Start from this HelloWorld example that greets all subexpressions with maximum respect:
 
 ```
+module HelloRefactor where
+
 import Language.Haskell.Tools.AST
 import Language.Haskell.Tools.AST.Gen
-import Language.Haskell.Tools.AST.PrettyPrint
+import Language.Haskell.Tools.PrettyPrint
 import Language.Haskell.Tools.Refactor
 import Language.Haskell.Tools.Refactor.RefactorBase
-```
 
- - And also a few modules from GHC:
-
-```
-import GHC
-import Id as GHC
 import SrcLoc
-import PrelNames
-import Outputable
-import BasicTypes as GHC
-import MkId as GHC
-```
 
- - And some common utility modules:
-
-```
 import Control.Reference hiding (element)
 import Data.Generics.Uniplate.Data
-```
+import Debug.Trace
 
-Start from this HelloWorld example that greets all subexpressions:
-
-```
 tryOutHello moduleName sp = tryRefactor (localRefactoring $ helloRefactor (readSrcSpan (toFileName "." moduleName) sp)) moduleName
 
 helloRefactor :: Domain dom => RealSrcSpan -> LocalRefactoring dom
@@ -59,16 +43,66 @@ helloExpr :: Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage
 helloExpr e = trace ("\n### Hello: " ++ prettyPrint e) $ e
 ```
 
-**TODO: usage**
+ - Create a simple `Test.hs` file to try out the HelloRefactor:
+```
+module Test where
 
-Basic transform
+f = id
+g = id
+
+x = f (f (g 2))
+```
+
+ - Try it out. In the result you will see the same module, but each selected subexpression will be greeted.
+
+```
+*HelloRefactor> tryOutHello "Test" "6:5-6:16"`
+### Hello: 2
+
+### Hello: g
+
+### Hello: g 2
+
+### Hello: (g 2)
+
+### Hello: f
+
+### Hello: f (g 2)
+
+### Hello: (f (g 2))
+
+### Hello: f
+
+### Hello: f (f (g 2))
+module Test where
+
+f = id
+g = id
+
+x = f (f (g 2))
+```
+
+
+Create the basic transformation
 ----------------
 
- - Replace function application on a parenthesized expression with the use of the `$` operator.
- - Replace every occurrence of this pattern in the selection.
+ - Create a simple helper function to use as view pattern for accessing unannotated AST elements: `e = (^. element)`
+ - Match a pattern for function application on a parenthesized expression
+ - As a result, create an unqualified `$` operator and wrap it in an `InfixApp`. Use functions from the `Expr` and `Base` modules from `AST.Gen`.
+ - As a default case, we should return the expression unchanged. 
 
+Trying this out with our Test.hs should result in a transformed expression:
+```
+*DollarApp1> tryItOut "Test" "6:5-6:16"
+module Test where
 
-Handling `NoImplicitPrelude`
+f = id
+g = id
+
+x = f $ f $ g 2
+```
+
+Handling NoImplicitPrelude
 -----------------
 
 The programmer may use the `NoImplicitPrelude` extension to explicitely select the definitions that are used from Prelude. In this case the compiler will not found the definition of `$`, so we must import it. Fortunately we can do it with Haskell-tools refactor monad support.
@@ -86,6 +120,7 @@ x2 = f (f (g 2))
 ```
 
 Steps to solve this:
+  - Get the unique name of the `$` operator. Since it is a wired-in name, we can get it from wiredInIds: `[dollarName] = map idName $ filter ((dollarIdKey==) . getUnique) wiredInIds`.
   - Introduce the LocalRefactor monad to the transformation.
   - Use `referenceOperator` monadic function to insert an operator and make sure that it is imported.
 
