@@ -175,6 +175,7 @@ x = f (g $$ 1)
   - First we check if the operator is really `$` (because multiple `$` operators can be used), we access the unique name of the operator using `semanticsName`. Please keep in mind that the unique name is not associated with the operator but the `QualifiedName` inside.
   - Even if the operator is not `$`, it may have a nonzero precedence, so the transformation can continue. Use the `semanticsFixity` function to access fixity information. (The result will be of GHC's `Fixity` type). Missing fixity might mean locally defined operator, so we must also stop the refactoring in that case.
   - If the operator is not `$` and don't have a nonzero precedence, we should return the result unchanged.
+  - We also need to add two new domain constraints: `HasFixityInfo dom, HasNameInfo dom`
 
 Individual exercise: One extra check
 ---------------------------------------
