@@ -109,21 +109,27 @@ The programmer may use the `NoImplicitPrelude` extension to explicitely select t
 
 ```
 {-# LANGUAGE NoImplicitPrelude #-}
-module Test where
+module Test2 where
 
-import Prelude ((+))
+f = id
+g = id
 
-import A
-
-x = f (g 1)
-x2 = f (f (g 2))
+x = g (f (g 2))
 ```
 
 Steps to solve this:
-  - Get the unique name of the `$` operator. Since it is a wired-in name, we can get it from wiredInIds: `[dollarName] = map idName $ filter ((dollarIdKey==) . getUnique) wiredInIds`.
-  - Introduce the LocalRefactor monad to the transformation.
-  - Use `referenceOperator` monadic function to insert an operator and make sure that it is imported.
+  - Get the unique name of the `$` operator. Since it is a wired-in name, we can get it from wiredInIds: `[dollarName] = map idName $ filter ((dollarIdKey==) . getUnique) wiredInIds`. We also need to import a few modules from GHC to do the trick:
 
+```
+import Unique (getUnique)
+import Id (idName)
+import PrelNames (dollarIdKey)
+import PrelInfo (wiredInIds)
+```
+  - Introduce the `LocalRefactor dom` monad to the type of the transformation (`dom` is the same as the domain of the result).
+  - Now we must use the monadic update operator on the reference accessing contained nodes: `nodesContained sp !~ replaceExpr`.
+  - Add some constraints on the domain to enable auto-importing: `(HasImportInfo dom, HasModuleInfo dom)`.
+  - Use `referenceOperator` monadic function to insert an operator and make sure that it is imported.
 
 Transforming part of an infix expression
 --------------------------------------------
