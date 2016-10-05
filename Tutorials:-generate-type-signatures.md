@@ -36,6 +36,8 @@ generateTypeSignature topLevelRef localRef vbAccess
      (topLevelRef !~ genTypeSig vbAccess
         <=< localRef !~ genTypeSig vbAccess)
 ```
+We use a state monad with a boolean value in the above code, becase we want to the location of generated type signature be local if its possible.
+
 The interesting function from this definition is the `genTypeSig`. It will create a type signature if the type signature doesn't exist. It is used for both on top level and local binding lists.
 ```
 genTypeSig :: (GenerateSignatureDomain dom, BindingElem d) => (AnnList' d dom -> Maybe (Ann' ValueBind dom))  
