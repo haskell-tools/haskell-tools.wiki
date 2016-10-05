@@ -16,7 +16,7 @@ x2 = f $ f $ g 2
 Preparation
 -----------------
 
- - Install haskell-tools-refactor with cabal
+ - Install `haskell-tools-refactor-0.2.0.0` with cabal
  - Start from this HelloWorld example that greets all subexpressions with maximum respect:
 
 ```
@@ -53,7 +53,8 @@ g = id
 x = f (f (g 2))
 ```
 
- - Try it out. In the result you will see the same module, but each selected subexpression will be greeted.
+ - Try it out in ghci: `ghci -package ghc HelloRefactor.hs`
+ - In the result you will see the same module, but each selected subexpression will be greeted.
 
 ```
 *HelloRefactor> tryOutHello "Test" "6:5-6:16"`
