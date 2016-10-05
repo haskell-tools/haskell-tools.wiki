@@ -56,7 +56,7 @@ Actually it is a usage of semantic information. The `semanticsId` is the method 
                = isBinding decl && map semanticsId (decl ^? bindName) == map semanticsId (vb ^? bindingName)
              isTheBind _ = False
 ```
-If we generated the signature is already there, we don't do anything.
+If we generated the signature is already(in local) there, we don't do anything.
 ```
          alreadyGenerated <- get
          if alreadyGenerated 
