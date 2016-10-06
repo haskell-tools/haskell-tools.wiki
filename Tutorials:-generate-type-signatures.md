@@ -1,3 +1,5 @@
+(You can use this [cheat sheet](https://github.com/haskell-tools/haskell-tools/wiki/CheatSheet))
+
 In this tutorial we will create a complex refactoring and we will use semantic informations for the syntax tree. The refactoring creates the type signatures for a local or top-level definition. If you want to try it out, visit our demo page [haskelltools.org](http://haskelltools.org).
 
 The aim of this tutorial is the handling of semantic informations, so we will just go through the other parts. You will find the complete code [in the repository](https://github.com/haskell-tools/haskell-tools/blob/tutorials/src/refactor/Language/Haskell/Tools/Refactor/GenerateTypeSignature.hs).
