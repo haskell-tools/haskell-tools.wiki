@@ -1,3 +1,5 @@
+(You can use this [cheat sheet](https://github.com/haskell-tools/haskell-tools/wiki/CheatSheet))
+
 In this tutorial we will create a simply refactoring that transforms a binding with an if on the right hand side by addig guards. I think in most situations it is a bad practice to use if expressions when the same could be written using guards.
 
 During the tutorial we will pattern match on the AST representation, and generate new subtrees. We will also show how to use references to access and modify parts of the AST.
