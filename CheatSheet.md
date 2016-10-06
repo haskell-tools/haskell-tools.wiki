@@ -32,4 +32,4 @@
  * `validModuleName`: Check if a given name is syntactically  valid for a module.
 
 
-(this page with types)[https://github.com/haskell-tools/haskell-tools/wiki/CheatSheetWithTypes]
+[this page with types](https://github.com/haskell-tools/haskell-tools/wiki/CheatSheetWithTypes)
