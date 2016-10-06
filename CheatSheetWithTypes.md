@@ -1,18 +1,36 @@
 ## References
 
  * `element`: Get the unannotated version of an AST node. Use it to access child nodes.
-    - `element :: Lens (Ann e d s) (Ann e d s) (e d s) (e d s)`
+```
+element :: Lens (Ann e d s) (Ann e d s) (e d s) (e d s)
+```
  * `semantics`: Get the semantic information corresponding to an AST node.
-    - `semantics :: Simple Lens (Ann elem dom stage) (SemanticInfo dom elem)`
+```
+semantics :: Simple Lens (Ann elem dom stage) (SemanticInfo dom elem)
+```
  * `annotation`: Get both semantic and source information corresponding to an AST node.
-    - `annotation :: Lens (Ann e d s) (Ann e d s) (NodeInfo (SemanticInfo d e) (SpanInfo s)) (NodeInfo (SemanticInfo d e) (SpanInfo s))`
+```
+annotation :: Lens (Ann e d s) (Ann e d s) (NodeInfo (SemanticInfo d e)
+                   (SpanInfo s)) (NodeInfo (SemanticInfo d e) (SpanInfo s))
+```
  * References from AST: accessing child nodes of unannotated AST elements
 
 ### Generics
 
  * `biplateRef`: Accesses all elements that are contained in an element.
+```
+biplateRef :: Biplate a b => Simple Traversal a b
+```
  * `nodesContained`: Accesses all elements that are inside a given source range.
+```
+nodesContained :: (HasRange (inner dom stage), Biplate (node dom stage) (inner dom stage), SourceInfo stage)
+               => RealSrcSpan -> Simple Traversal (node dom stage) (inner dom stage)
+```
  * `nodesContaining`: Accesses all elements that contain the given source range.
+```
+nodesContaining :: (HasRange (inner dom stage), Biplate (node dom stage) (inner dom stage), SourceInfo stage)
+                => RealSrcSpan -> Simple Traversal (node dom stage) (inner dom stage)
+```
 
 ## Analyze and create AST
 
