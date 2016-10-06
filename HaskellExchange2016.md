@@ -88,8 +88,8 @@ Create the basic transformation
 ----------------
 
  - Create a simple helper function to use as view pattern for accessing unannotated AST elements: `e = (^. element)`
- - Match a pattern for function application on a parenthesized expression
- - As a result, create an unqualified `$` operator and wrap it in an `InfixApp`. Use functions from the `Expr` and `Base` modules from `AST.Gen`. Tip: generator functions have the `mk` prefix.
+ - Match a pattern for function application on a parenthesized expression. Remember to use the `e` function to get unannotated AST elements.
+ - As a result, create an unqualified `$` operator and wrap it in an `InfixApp`. Use functions from the [Expr](http://hackage.haskell.org/package/haskell-tools-ast-gen-0.2.0.0/docs/Language-Haskell-Tools-AST-Gen-Exprs.html) and [Base](http://hackage.haskell.org/package/haskell-tools-ast-gen-0.2.0.0/docs/Language-Haskell-Tools-AST-Gen-Base.html) modules from [ast-gen] package.
  - As a default case, we should return the expression unchanged. 
 
 Trying this out with our Test.hs should result in a transformed expression:
