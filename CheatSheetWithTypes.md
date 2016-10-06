@@ -23,12 +23,16 @@ biplateRef :: Biplate a b => Simple Traversal a b
 ```
  * `nodesContained`: Accesses all elements that are inside a given source range.
 ```
-nodesContained :: (HasRange (inner dom stage), Biplate (node dom stage) (inner dom stage), SourceInfo stage)
+nodesContained :: ( HasRange (inner dom stage)
+                  , Biplate (node dom stage) (inner dom stage)
+                  , SourceInfo stage)
                => RealSrcSpan -> Simple Traversal (node dom stage) (inner dom stage)
 ```
  * `nodesContaining`: Accesses all elements that contain the given source range.
 ```
-nodesContaining :: (HasRange (inner dom stage), Biplate (node dom stage) (inner dom stage), SourceInfo stage)
+nodesContaining :: ( HasRange (inner dom stage)
+                   , Biplate (node dom stage) (inner dom stage)
+                   , SourceInfo stage)
                 => RealSrcSpan -> Simple Traversal (node dom stage) (inner dom stage)
 ```
 
@@ -45,9 +49,23 @@ nodesContaining :: (HasRange (inner dom stage), Biplate (node dom stage) (inner 
 ## Operations in the LocalRefactoring context
 
  * `referenceName`: Creates a name AST node and imports its definition if necessary.
+```
+referenceName :: HasImportInfo dom
+              => GHC.Name -> LocalRefactor dom (Ann Language.Haskell.Tools.AST.Name dom SrcTemplateStage)
+```
  * `referenceOperator`: Creates an operator AST node and imports its definition if necessary.
+```
+referenceOperator :: HasImportInfo dom
+                  => GHC.Name -> LocalRefactor dom (Ann Operator dom SrcTemplateStage)
+```
 
 # Validation
 
  * `nameValid`: Check if a given name is syntactically valid for a type of definition.
+```
+nameValid :: NameClass -> String -> Bool
+```
  * `validModuleName`: Check if a given name is syntactically  valid for a module.
+```
+validModuleName :: String -> Bool
+```
