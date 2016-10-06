@@ -1,3 +1,5 @@
+(You can use this [cheat sheet](https://github.com/haskell-tools/haskell-tools/wiki/CheatSheet))
+
 In this tutorial we will create a simple refactoring that transform each suitable data definition into newtype definitions. A type definition can be transformed if it has exactly one constructor that has exactly one field. This transformation does not change the semantics of the program, but may improve its performance.
 
 ## Preparations
