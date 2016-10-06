@@ -43,20 +43,36 @@ nodesContaining :: ( HasRange (inner dom stage)
 
 ### Working with children that have multiplicity
  * `filterList`: Removes child elements that doesn't satisfy the given condition.
+```
+filterList :: (Ann e dom SrcTemplateStage -> Bool)
+           -> AnnList e dom SrcTemplateStage
+           -> AnnList e dom SrcTemplateStage
+```
  * `replaceList`: Replaces the child elements and uses the most common separator for the new elements.
+```
+replaceList :: [Ann e dom SrcTemplateStage]
+            -> AnnList e dom SrcTemplateStage
+            -> AnnList e dom SrcTemplateStage
+```
  * `insertWhere`: Inserts an element into the list of AST child elements. Controlled by two conditions, one for the preceding one for the succeding element. Inserts when both met.
+```
+insertWhere :: Ann e dom SrcTemplateStage
+            -> (Maybe (Ann e dom SrcTemplateStage) -> Bool) 
+```
 
 ## Operations in the LocalRefactoring context
 
  * `referenceName`: Creates a name AST node and imports its definition if necessary.
 ```
 referenceName :: HasImportInfo dom
-              => GHC.Name -> LocalRefactor dom (Ann Language.Haskell.Tools.AST.Name dom SrcTemplateStage)
+              => GHC.Name
+              -> LocalRefactor dom (Ann Language.Haskell.Tools.AST.Name dom SrcTemplateStage)
 ```
  * `referenceOperator`: Creates an operator AST node and imports its definition if necessary.
 ```
 referenceOperator :: HasImportInfo dom
-                  => GHC.Name -> LocalRefactor dom (Ann Operator dom SrcTemplateStage)
+                  => GHC.Name
+                  -> LocalRefactor dom (Ann Operator dom SrcTemplateStage)
 ```
 
 # Validation
