@@ -1,3 +1,7 @@
+Slides for the event [here](https://github.com/haskell-tools/haskell-tools/blob/master/documentation/haskell-exchange.pdf).
+
+Solutions for these exercises [here](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016Solutions).
+
 Workshop example
 ===============
 
