@@ -12,6 +12,6 @@ Check out pattern synonyms for different elements here: [names and keywords](htt
 
 You can also use the patterns defined above to generate parts of the AST. So if you have `lhs` and `rhs` expressions, and `operator`, you can construct an infix expression with `InfixApp rhs operator lhs`.
 
-## Getting semantic information
+### Getting semantic information
 
 ### References to access parts of the AST
