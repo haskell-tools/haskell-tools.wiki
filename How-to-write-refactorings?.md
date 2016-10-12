@@ -14,4 +14,10 @@ You can also use the patterns defined above to generate parts of the AST. So if 
 
 ### Getting semantic information
 
+### Running the refactoring
+
+## Advanced topics
+
 ### References to access parts of the AST
+
+### Automatically import used definitions
