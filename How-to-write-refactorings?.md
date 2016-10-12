@@ -1,5 +1,7 @@
 One important decision when writing a refactoring is whether we want to refactor elements in a selection or we want to refactor a whole module, package or project.
 
+If you would like to try out what you learned here, do [this tutorial](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016).
+
 ### Accessing the parts of the AST we want to refactor
 
 ### Pattern matching on AST elements
