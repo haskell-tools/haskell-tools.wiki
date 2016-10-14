@@ -1,5 +1,14 @@
 Possible source: [A Catalogue of Functional Refactorings](https://www.cs.kent.ac.uk/projects/refactor-fp/publications/refactoring-draft-catalogue.pdf)
 
+## Unusual refactorings
+
+A few useful code transformation can also be implemented in our system. For example:
+ - Automatic code generation
+ - Auto-formatting
+ - Code transformations that removes unused local bindings.
+ - Detection and elimination of memory leaks
+ - Code transformation that introduces parallelism to an algorithm.
+
 ## Assorted refactorings
 
 - **Introduce parameter**: Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method
