@@ -12,13 +12,13 @@
 
 ```
 data Expr dom stage
-  = UVar            { _exprName :: Ann Name dom stage 
-                    } -- ^ A variable or a data constructor (@ a @)
-  | ULit            { _exprLit :: Ann Literal dom stage }
-  | UInfixApp       { _exprLhs :: Ann Expr dom stage
-                    , _exprOperator :: Ann Operator dom stage
-                    , _exprRhs :: Ann Expr dom stage
-                    }
+  = Var      { exprName :: Ann Name dom stage 
+             } -- ^ A variable or a data constructor (@ a @)
+  | Lit      { exprLit :: Ann Literal dom stage }
+  | InfixApp { exprLhs :: Ann Expr dom stage
+             , exprOperator :: Ann Operator dom stage
+             , exprRhs :: Ann Expr dom stage
+             }
 ```
 
 ## Type signatures
