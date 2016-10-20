@@ -3,3 +3,4 @@
 - [Other possible refactorings](OtherRefactorings)
 - [Annotation handling](AnnotationHandling)
 - [Architecture of the tool](Architecture)
+- [Haskell Tools Packages and when to use them](Haskell-Tools-Packages)
