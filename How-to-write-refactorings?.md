@@ -25,6 +25,19 @@ Check out generator functions for different elements here: [names and keywords](
 
 ### How to check semantic constraints?
 
+Semantic information is stored in the AST nodes. The semantic information we currently have:
+
+ - The unique name for `QualifiedName` elements.
+ - An `isDefined` flag that tells if the current occurrence of a name defines the meaning of that name for `QualifiedName` elements.
+ - The list of definitions that are in scope for `QualifiedName` elements and `Expr` elements.
+ - The name of the imported module for `ImportDefinition` elements.
+ - The list of actually imported definition for `ImportDefinition` elements.
+ - The list of possibly imported definition for `ImportDefinition` elements (not considering hiding or explicit import).
+ - The module name is available for `Module` elements.
+ - A `defIsBootModule` flag that tells if a module is a hs-boot module is available for `Module` elements.
+ - A list of implicitely imported names (Prelude) is available for `Module` elements.
+ - A list of fields and associated values is available for `FieldWildcard` elements.
+
 ### How to run the generated refactoring?
 
 ## Advanced topics
