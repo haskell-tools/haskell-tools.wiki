@@ -28,6 +28,6 @@ data Expr dom stage
 
 ## Expressions
   - Break according to precedence. First break the lower-precedence operators. Then the higher precedence operator, after that, break on normal function application.
-  - When breaking on the same precedence check witch break gives the most room (which break has the longest left-hand-side, not counting associativity)
-  - Can always break on the `=` sign, if this gives the most room.
+  - When breaking on the same precedence break from right to left.
+  - Can always break on the `=` sign, if this gives more room.
   - After a break align the next row to two spaces from the start of the expression.
