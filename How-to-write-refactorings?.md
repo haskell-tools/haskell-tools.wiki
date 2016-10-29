@@ -14,14 +14,31 @@ If you want to change AST fragments that are located at a particular place in th
 
 For example, to replace data type definitions with newtype definitions wherever possible, you can use the `modDecl & annList` reference, that accesses each declaration in the module. See the whole source code of the transformation [here](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined/DataToNewtype.hs).
 
+[The API documentation for the complete list of references](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-0.2.0.0/Language-Haskell-Tools-AST-References.html)
+
 On the other hand, if the AST elements you want to change can be found at multiple levels of the AST, it would be inconvenient to select each possible location with references. In these cases you can use generics to select all possible location where an AST element of a given type can appear.
 
 For example, replace an if statement on the right-hand side of a binding with a function guard. The problem is that bindings can be local, so they can appear on different levels of the AST. But we can use the generic reference `nodesContaining sp` that selects the AST elements that contain the current selection. If we apply a function to that reference that has `ValueBind dom -> ValueBind dom` type, it will select all bindings contain the current selection. By checking the right-hand sides of these bindings, we can check to which one can be the subject of the refactoring. See the whole source code of the transformation [here](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined/IfToGuards.hs).
 
+ - `biplateRef` is the most general way to use generics, it is a reference for all elements contained in an AST node.
+ - `nodesContaining` gets all the nodes that contain a given selection
+ - `nodesContained` gets all the nodes that are contained in a given selection
+
 ### What are these AST elements?
 
- - The types of these elements are here...
- - We have optional and list elements...
+The Haskell syntax tree is quite complex with all the language features and extensions. We grouped the AST elements into groups based on which part of the language they are related to. You can find these categories in different parts of the framework, at both representation, transformation, generation and pattern matching of elements. The groups are: 
+
+ - Modules (module heads, exports, imports, file- and module-level pragmas),  
+ - Declarations (top-level declarations, like types and classes)
+ - Bindings (function and value bindings, pattern matching)
+ - Types
+ - Kinds
+ - Expressions
+ - Statements
+ - Patterns
+ - Names
+
+[The complete list of the different types of AST elements](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
 
 ### How to pattern match on elements?
 
