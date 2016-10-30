@@ -16,6 +16,9 @@ For example, to replace data type definitions with newtype definitions wherever 
 
 [The API documentation for the complete list of references](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-0.2.0.0/Language-Haskell-Tools-AST-References.html)
 
+[Check out the reference tutorial](https://github.com/nboldi/references/wiki/References-Tutorial)
+
+
 On the other hand, if the AST elements you want to change can be found at multiple levels of the AST, it would be inconvenient to select each possible location with references. In these cases you can use generics to select all possible location where an AST element of a given type can appear.
 
 For example, replace an if statement on the right-hand side of a binding with a function guard. The problem is that bindings can be local, so they can appear on different levels of the AST. But we can use the generic reference `nodesContaining sp` that selects the AST elements that contain the current selection. If we apply a function to that reference that has `ValueBind dom -> ValueBind dom` type, it will select all bindings contain the current selection. By checking the right-hand sides of these bindings, we can check to which one can be the subject of the refactoring. See the whole source code of the transformation [here](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined/IfToGuards.hs).
@@ -31,12 +34,12 @@ The Haskell syntax tree is quite complex with all the language features and exte
  - Modules (module heads, exports, imports, file- and module-level pragmas),  
  - Declarations (top-level declarations, like types and classes)
  - Bindings (function and value bindings, pattern matching)
- - Types
- - Kinds
- - Expressions
- - Statements
- - Patterns
- - Names
+ - Types (user types, contexts)
+ - Kinds (including promoted kinds)
+ - Expressions (simple expressions, pattern matching, arrow-commands)
+ - Statements (do-notation, list comprehensions)
+ - Patterns (simple patterns, record field matching)
+ - Names (normal names and operators, qualified names and their parts)
 
 [The complete list of the different types of AST elements](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
 
