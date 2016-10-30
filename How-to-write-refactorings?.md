@@ -72,8 +72,8 @@ Semantic information is stored in the AST nodes. The semantic information we cur
 
 ### How to run the generated refactoring?
 
-## Advanced topics
+## Advanced topics: Where to go now?
 
-### References to access parts of the AST
+### How to add monadic effects to the transformation?
 
-### Automatically import used definitions
+### How to import the definitions that I generate?
