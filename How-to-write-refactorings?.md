@@ -85,10 +85,11 @@ The transformation can be easily extended by monadic effects. For example, see t
 
 ## How to change elements with multiplicity?
 
-
+Not every element has single children in an AST, for example, there can be multiple definitions in a module and it may or may not contain a module head (optional element). In the [ListOperations](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-ListOperations.html) module there are some useful functions for changing AST elements with multiplicity, for more information, see the documentation.
 
 ## How to import the definitions that I generate?
 
+If you work in the `LocalRefactor` monad, you can ask the framework to automatically import the definitions that you use in the changed AST. To do this, use the [`referenceName`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceName) and [`referenceOperator`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceOperator) functions.
 
 ## Where to get help?
 
