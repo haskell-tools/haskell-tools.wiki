@@ -4,9 +4,11 @@ Refactorings in Haskell-tools are monadic functions that take a syntax tree (AST
 
 One important decision when writing a refactoring is whether we want to refactor elements in a selection or we want to refactor a whole module, package or project.
 
+If we want to create a refactoring that changes only one module, we can create a [local refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:LocalRefactoring) otherwise we must create an [ordinary refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:Refactoring). Of course if we don't need the monadic effects, we can define a pure function that works on the AST and call `return` to create a local or regular refactoring.
+
 If you would like to try out what you learned here, do [this tutorial](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016).
 
-### How to acces the part of a large AST?
+## How to access the part of a large AST?
 
 When you try to create a refactoring, most likely you only want to change small parts of the AST. To access them you have two options.
 
@@ -17,7 +19,6 @@ For example, to replace data type definitions with newtype definitions wherever 
 [The API documentation for the complete list of references](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-0.2.0.0/Language-Haskell-Tools-AST-References.html)
 
 [Check out the reference tutorial](https://github.com/nboldi/references/wiki/References-Tutorial)
-
 
 On the other hand, if the AST elements you want to change can be found at multiple levels of the AST, it would be inconvenient to select each possible location with references. In these cases you can use generics to select all possible location where an AST element of a given type can appear.
 
@@ -43,19 +44,21 @@ The Haskell syntax tree is quite complex with all the language features and exte
 
 [The complete list of the different types of AST elements](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
 
-### How to pattern match on elements?
+The AST elements are annotated with semantic and source-related information. The API we present here hides this complexity behind the definitions for generation and pattern matching or the references for accessing parts of the AST.
+
+## How to pattern match on elements?
 
 You can use the pattern synonyms we provide to pattern match on different AST elements. For example if you want to transform infix expressions, you can pattern match on `InfixApp rhs operator lhs`.
 
-Check out pattern synonyms for different elements here: [names and keywords](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Base.html), [literals](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Literals.html), [types](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Types.html) and [kinds](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Kinds.html), [expressions](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Exprs.html) and [statements (do notation, list comprehensions)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Stmts.html), [patterns](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Patterns.html), [function and value bindings](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Binds.html), [declarations (type/class defs)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Decls.html), [modules (with imports, exports)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match-Modules.html)
+[Check out pattern synonyms for different elements]((https://haskell-tools.github.io/master/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match.html)
 
-### Generating parts of the AST
+## Generating parts of the AST
 
 Each function that generates an AST element has the  defined above to generate parts of the AST. So if you have `lhs` and `rhs` expressions, and `operator`, you can construct an infix expression with `mkInfixApp rhs operator lhs`.
 
-Check out generator functions for different elements here: [names and keywords](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Base.html), [literals](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Literals.html), [types](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Types.html) and [kinds](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Kinds.html), [expressions](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Exprs.html) and [statements (do notation, list comprehensions)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Stmts.html), [patterns](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Patterns.html), [function and value bindings](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Binds.html), [declarations (type/class defs)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Decls.html), [modules (with imports, exports)](https://haskell-tools.github.io/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen-Modules.html)
+[Check out generator functions for different elements](https://haskell-tools.github.io/master/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen.html)
 
-### How to check semantic constraints?
+## How to check semantic constraints?
 
 Semantic information is stored in the AST nodes. The semantic information we currently have:
 
@@ -70,10 +73,23 @@ Semantic information is stored in the AST nodes. The semantic information we cur
  - A list of implicitely imported names (Prelude) is available for `Module` elements.
  - A list of fields and associated values is available for `FieldWildcard` elements.
 
-### How to run the generated refactoring?
+[The access functions for these semantic information](https://haskell-tools.github.io/master/api/haskell-tools-ast-0.2.0.0/Language-Haskell-Tools-AST-SemaInfoClasses.html)
 
-## Advanced topics: Where to go now?
+## How to run the generated refactoring?
 
-### How to add monadic effects to the transformation?
+The [`tryRefactor` function](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-Prepare.html#v:tryRefactor) provides an easy way to test the defined refactoring. Refactorings that are accepted by our software can be registered in the [Perform module](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-Perform.html) and thus be used in the demo and command line tools as well as the coming editor integration.
 
-### How to import the definitions that I generate?
+## How to add monadic effects to the transformation?
+
+The transformation can be easily extended by monadic effects. For example, see the [dollar application](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined/DollarApp.hs) example to see how a mutable state can be added to a transformation.
+
+## How to change elements with multiplicity?
+
+
+
+## How to import the definitions that I generate?
+
+
+## Where to get help?
+
+If stuck, check out the [predefined refactorings](https://github.com/haskell-tools/haskell-tools/tree/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined), where you can find many useful examples on how to define refactorings.
