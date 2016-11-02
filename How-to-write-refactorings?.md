@@ -6,7 +6,7 @@ One important decision when writing a refactoring is whether we want to refactor
 
 If we want to create a refactoring that changes only one module, we can create a [local refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:LocalRefactoring) otherwise we must create an [ordinary refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:Refactoring). Of course if we don't need the monadic effects, we can define a pure function that works on the AST and call `return` to create a local or regular refactoring.
 
-If you would like to try out what you learned here, do [this tutorial](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016).
+If you would like to try out what you learned here, do [this tutorial](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016). If you would like to see real examples, check out the [predefined refactorings](https://github.com/haskell-tools/haskell-tools/tree/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined).
 
 ## How to access the part of a large AST?
 
@@ -30,7 +30,7 @@ For example, replace an if statement on the right-hand side of a binding with a 
 
 ### What are these AST elements?
 
-The Haskell syntax tree is quite complex with all the language features and extensions. We grouped the AST elements into groups based on which part of the language they are related to. You can find these categories in different parts of the framework, at both representation, transformation, generation and pattern matching of elements. The groups are: 
+The Haskell syntax tree is quite complex with all the language features and extensions. See the [latest specification](https://www.haskell.org/onlinereport/haskell2010/) and the [GHC documentation](http://downloads.haskell.org/~ghc/latest/docs/html/users_guide/index.html) for the use of specific language elements. We grouped the AST elements into groups based on which part of the language they are related to. You can find these categories in different parts of the framework, at both representation, transformation, generation and pattern matching of elements. The groups are: 
 
  - Modules (module heads, exports, imports, file- and module-level pragmas),  
  - Declarations (top-level declarations, like types and classes)
