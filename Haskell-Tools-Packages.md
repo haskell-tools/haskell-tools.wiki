@@ -1,5 +1,3 @@
-**Important: this is not the current state, but a proposed one.**
-
 We created separate packages for Haskell-tools that enable you to only import the functionality that your development tool needs.
 
 Haskell-tools framework:
@@ -14,3 +12,5 @@ Haskell-tools Refactor (sub)framework:
 * **haskell-tools-refactor**: Support for writing code transformations, that rely on both syntactic and semantic information.
 
 For example, when writing a code analyzer tool based on GHC, I only need to use **haskell-tools-ast**, **haskell-tools-ghc-backend**. If I'm interested in debugging, I might also use **haskell-tools-prettyprint**.
+
+**This package structure is actual from version 0.3**
