@@ -42,7 +42,7 @@ The Haskell syntax tree is quite complex with all the language features and exte
  - Patterns (simple patterns, record field matching)
  - Names (normal names and operators, qualified names and their parts)
 
-[The complete list of the different types of AST elements](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
+[The complete list of the different types of AST elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.2.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
 
 The AST elements are annotated with semantic and source-related information. The API we present here hides this complexity behind the definitions for generation and pattern matching or the references for accessing parts of the AST.
 
@@ -50,13 +50,13 @@ The AST elements are annotated with semantic and source-related information. The
 
 You can use the pattern synonyms we provide to pattern match on different AST elements. For example if you want to transform infix expressions, you can pattern match on `InfixApp rhs operator lhs`.
 
-[Check out pattern synonyms for different elements]((https://haskell-tools.github.io/master/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Match.html)
+[Check out pattern synonyms for different elements]((https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.2.0.0/Language-Haskell-Tools-AST-Match.html)
 
 ## Generating parts of the AST
 
 Each function that generates an AST element has the  defined above to generate parts of the AST. So if you have `lhs` and `rhs` expressions, and `operator`, you can construct an infix expression with `mkInfixApp rhs operator lhs`.
 
-[Check out generator functions for different elements](https://haskell-tools.github.io/master/api/haskell-tools-ast-gen-0.2.0.0/Language-Haskell-Tools-AST-Gen.html)
+[Check out generator functions for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.2.0.0/Language-Haskell-Tools-AST-Gen.html)
 
 ## How to check semantic constraints?
 
