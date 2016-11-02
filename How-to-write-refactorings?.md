@@ -50,7 +50,7 @@ The AST elements are annotated with semantic and source-related information. The
 
 You can use the pattern synonyms we provide to pattern match on different AST elements. For example if you want to transform infix expressions, you can pattern match on `InfixApp rhs operator lhs`.
 
-[Check out pattern synonyms for different elements]((https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.2.0.0/Language-Haskell-Tools-AST-Match.html)
+[Check out pattern synonyms for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.2.0.0/Language-Haskell-Tools-AST-Match.html)
 
 ## Generating parts of the AST
 
