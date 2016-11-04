@@ -1,18 +1,5 @@
 ## References
 
- * `element`: Get the unannotated version of an AST node. Use it to access child nodes.
-```
-element :: Lens (Ann e d s) (Ann e d s) (e d s) (e d s)
-```
- * `semantics`: Get the semantic information corresponding to an AST node.
-```
-semantics :: Simple Lens (Ann elem dom stage) (SemanticInfo dom elem)
-```
- * `annotation`: Get both semantic and source information corresponding to an AST node.
-```
-annotation :: Lens (Ann e d s) (Ann e d s) (NodeInfo (SemanticInfo d e)
-                   (SpanInfo s)) (NodeInfo (SemanticInfo d e) (SpanInfo s))
-```
  * References from AST: accessing child nodes of unannotated AST elements
 
 ### Generics
