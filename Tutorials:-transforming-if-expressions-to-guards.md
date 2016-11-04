@@ -23,18 +23,11 @@ max a b | a > b = a
 
 First create a new module for our refactoring. Lets place it next to the ones that are already implemented and call it `Language.Haskell.Tools.Refactor.IfToGuards`. We will use the `RankNTypes`, `FlexibleContexts` and `ViewPatterns` language extensions.
 
-From Haskell-Tools import the AST representation, the code generation and the utility modules for refactoring:
+We will need to the Haskell-tools Refactor API use references, GHC source locations and uniplate instances. For trying out the refactoring we will use `runGhc`:
 
 ```
-import Language.Haskell.Tools.AST
-import Language.Haskell.Tools.AST.Gen
-import Language.Haskell.Tools.Refactor.RefactorBase
-```
-
-We will also need to use references, GHC source locations and uniplate instances. For trying out the refactoring we will use `runGhc`:
-
-```
-import Control.Reference hiding (element)
+import Language.Haskell.Tools.Refactor
+import Control.Reference
 import SrcLoc
 import Data.Generics.Uniplate.Data
 ```
@@ -48,23 +41,21 @@ The [AST domain](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain)
 The refactoring will not change the whole module, just the part of it that is the selected binding. So we need to direct our refactoring to this part. To do this we use the `nodesContaining` reference is defined using uniplate and accesses all parts of the AST that contain the selected range. To use this reference we apply the [`.-` operator](http://hackage.haskell.org/package/references-0.3.2.0/docs/Control-Reference-Operators.html#v:.-45-). This operator applies a pure function to the part of the AST that is selected by the given reference. So the definition of `ifToGuards` will be:
 
 ```
-ifToGuards sp = return . (nodesContaining sp .- ifToGuards')
+ifToGuards sp = return . (nodesContaining sp .- changeBindings)
 ```
 
 ## Transform bindings
 
-The function that transforms bindings is a simple one: `ifToGuards' :: Ann ValueBind dom SrcTemplateStage -> Ann ValueBind dom SrcTemplateStage`
-
-Since the AST contains additional information we should define a short method to select the actual elements in the tree. This could be done simply, using the `element` reference. We use the [`^.` operator](http://hackage.haskell.org/package/references-0.3.2.0/docs/Control-Reference-Operators.html#v:-94-.) to get the element selected by the reference: `e = (^. element)`. So `e` will be the function that gets the concrete AST element from the annotated one. We will use it as a view pattern.
+The function that transforms bindings is a simple one: `changeBindings :: ValueBind dom -> ValueBind dom`
 
 In our representation, bindings come in two flavors: `SimpleBind`s have a pattern on the left hand side. `FunBind`s have several `Match` parts, that represent possible pattern matches.
 
 ### Transform simple bindings
 
-First we use the `e` function to match the kind of simple definition we want to transform: `(e -> SimpleBind (e -> VarPat name) (e -> UnguardedRhs (e -> If pred thenE elseE)) locals)`. The we construct the transformed binding using function from the [`Gen` modules](https://github.com/haskell-tools/haskell-tools/tree/master/src/ast-gen/Language/Haskell/Tools/AST/Gen): `mkFunctionBind [mkMatch (mkNormalMatchLhs name []) (createSimpleIfRhss pred thenE elseE) (locals ^. annMaybe) ]`. Here `createSimpleIfRhss` defines two guarded right-hand-sides. We will reuse this definitions when dealing with function bindings.
+We use pattern matching to check that we have a simple binding that can be transformed: `SimpleBind (VarPat name) (UnguardedRhs (If pred thenE elseE)) locals`. The we construct the transformed binding using function from the [`Gen` modules](https://github.com/haskell-tools/haskell-tools/tree/0.3/src/rewrite/Language/Haskell/Tools/AST/Gen): `mkFunctionBind [mkMatch (mkMatchLhs name []) (createSimpleIfRhss pred thenE elseE) (locals ^. annMaybe) ]`. Here `createSimpleIfRhss` defines two guarded right-hand-sides (former then and else branches). We will reuse this definitions when dealing with function bindings.
 
 ```
-createSimpleIfRhss :: Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage -> Ann Expr dom SrcTemplateStage -> Ann Rhs dom SrcTemplateStage
+createSimpleIfRhss :: Expr dom -> Expr dom -> Expr dom -> Rhs dom
 createSimpleIfRhss pred thenE elseE = mkGuardedRhss [ mkGuardedRhs [mkGuardCheck pred] thenE
                                                     , mkGuardedRhs [mkGuardCheck (mkVar (mkName "otherwise"))] elseE
                                                     ]
@@ -72,20 +63,16 @@ createSimpleIfRhss pred thenE elseE = mkGuardedRhss [ mkGuardedRhs [mkGuardCheck
 
 ### Transform function bindings
 
-To transform a function definition we must transform the right-hand-sides in all match. To do this, we use a composite reference that is created from simpler ones: `element&funBindMatches&annList&element&matchRhs`. We apply the following function, that transforms an unguarded right-hand-side into a guarded one:
+To transform a function definition we must transform the right-hand-sides in all match. To do this, we use a composite reference that is created from simpler ones: `funBindMatches&annList&matchRhs`. We apply the following function, that transforms an unguarded right-hand-side into a guarded one:
 
 ```
-trfRhs :: Ann Rhs dom SrcTemplateStage -> Ann Rhs dom SrcTemplateStage
-trfRhs (e -> UnguardedRhs (e -> If pred thenE elseE)) = createSimpleIfRhss pred thenE elseE
+trfRhs :: Rhs dom -> Rhs dom
+trfRhs (UnguardedRhs (If pred thenE elseE)) = createSimpleIfRhss pred thenE elseE
 trfRhs e = e -- don't transform already guarded right-hand sides to avoid multiple evaluation of the same condition
 ```
 
 ## Try the new refactoring
 
-To try out our new refactoring we first need to import a few elements for a wrapper method:
-```
-import Language.Haskell.Tools.Refactor
-```
 
 Now the last thing to do is to create a simple wrapper for our refactoring and try it out:
 
@@ -93,7 +80,7 @@ Now the last thing to do is to create a simple wrapper for our refactoring and t
 tryItOut moduleName sp = tryRefactor (localRefactoring $ ifToGuards (readSrcSpan (toFileName "." moduleName) sp)) moduleName
 ```
 
-Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project. [`readSrcSpan`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor.hs) is a utility function that creates a source range from a string like "3:1-3:20", so it goes from the first character of the 3rd row to the 20th character of the 3rd row. [`toFileName`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor.hs) transforms a module name into the name of the corresponding `.hs` file.
+Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/tree/0.3/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project. `readSrcSpan` is a utility function that creates a source range from a string like "3:1-3:20", so it goes from the first character of the 3rd row to the 20th character of the 3rd row. `toFileName` transforms a module name into the name of the corresponding `.hs` file.
 
 After that evaluating `tryItOut "Test" "3:1-3:33"` will perform the transformation, and print the result:
 ```
