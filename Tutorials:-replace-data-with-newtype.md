@@ -6,48 +6,39 @@ In this tutorial we will create a simple refactoring that transform each suitabl
 
 First create a new module for our refactoring. Lets place it next to the ones that are already implemented and call it `Language.Haskell.Tools.Refactor.DataToNewtype`.
 
-From Haskell-Tools import the AST representation, the code generation and the utility modules for refactoring:
+Import the References and the Haskell-tools API:
 
 ```
-import Language.Haskell.Tools.AST
-import Language.Haskell.Tools.AST.Gen
-import Language.Haskell.Tools.Refactor.RefactorBase
+import Control.Reference
+import Language.Haskell.Tools.Refactor
 ```
 
 ## Entry point
 
-Now create the main entry point of the refactoring. The refactoring only affects one module, so it will be a local refactoring(That means, the target of refactoring is only a Module). So its signature will be the following: `dataToNewtype :: Domain dom => LocalRefactoring dom`. The [`dom` parameter](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain) is not important now. A local refactoring is a monadic function that transforms a module(Annotated version of a Module that means `Ann moduleInfo module`). So we can pattern-match on the module, get all the declarations and map the `changeDeclaration` on each one.
+Now create the main entry point of the refactoring. The refactoring only affects one module, so it will be a local refactoring(That means, the target of refactoring is only a Module). So its signature will be the following: `dataToNewtype :: Domain dom => LocalRefactoring dom`. The [`dom` parameter](https://github.com/haskell-tools/haskell-tools/wiki/AST-Domain) is not important now. A local refactoring is a monadic function that transforms a module. We can use the `modDecl & annList` reference to access all definitions in the module so the `modDecl & annList .- changeDeclaration` will apply the `changeDeclaration` function to all the declarations in the module.
 
 ```
-dataToNewtype (Ann mi mod@(Module { _modDecl = AnnList li ls })) 
-  = return (Ann mi mod { _modDecl = AnnList li (map dataToNewtype' ls) })
-
+dataToNewtype = return . (modDecl & annList .- changeDeclaration)
 ```
-Naturally the list of declarations(`_modDecl`) is also an annotated element in AST that is called `AnnList`.
-
-The constructors and fields used here are part of the representation in the [ast package](https://github.com/haskell-tools/haskell-tools/tree/master/src/ast/Language/Haskell/Tools/AST)
 
 ## Transform declarations
 
-The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `dataToNewtype' :: Ann Decl dom SrcTemplateStage -> Ann Decl dom SrcTemplateStage`
+The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `dataToNewtype' :: Decl dom -> Decl dom`
 
-We pattern match on the AST to find out if it is a data definition, and then use a guard to only transform suitable data definitions:
+We pattern match on the AST to find out if it is a data definition that have one constructor with one field. If so, then replaces the data keyword with a newtype keyword:
 
 ```
-dataToNewtype' (Ann a dd@(DataDecl {})) 
-  | annLength (_declCons dd) == 1 
-      && (annLength $ _conDeclArgs $ _element $ head $ _annListElems $ _declCons dd) == 1
-  = Ann a dd{ _declNewtype = mkNewtypeKeyword }
+changeDeclaration :: Decl dom -> Decl dom
+changeDeclaration dd@(DataDecl DataKeyword ctx declHead (AnnList [ConDecl name (AnnList [arg])]) derivs)
+  = declNewtype .= mkNewtypeKeyword $ dd
+changeDeclaration decl = decl
 ```
-The `_declCons` gets a list of constructors. Actually this list is also annotated. `annLength` is a simple length on `AnnList`.
-The `_annListElems` gets the list of annotated AST elements from the annotated list, and `element` gets a normal element from the annotated element.
 
 For each other declaration we use a default case that does not change the code:
 
 ```
-dataToNewtype' decl = decl
+changeDeclaration decl = decl
 ```
-
 
 ## Try the new refactoring
 
@@ -60,7 +51,7 @@ Now the last thing to do is to create a simple wrapper for our refactoring and t
 
 ```
 tryItOut :: String -> IO ()
-tryItOut fileNameOfModule = tryRefactor (localRefactoring dataToNewtype) fileNameOfModule
+tryItOut moduleName = tryRefactor (localRefactoring $ dataToNewtype) moduleName
 ```
 
 Here, [`localRefactoring`](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/RefactorBase.hs) takes a refactoring that is defined on one module and makes it possible to use it on a whole project.
