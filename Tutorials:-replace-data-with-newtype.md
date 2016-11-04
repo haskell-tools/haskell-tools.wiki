@@ -23,9 +23,9 @@ dataToNewtype = return . (modDecl & annList .- changeDeclaration)
 
 ## Transform declarations
 
-The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `dataToNewtype' :: Decl dom -> Decl dom`
+The function that transforms bindings is a simple one, it transforms one declaration it is a suitable one into a newtype: `changeDeclaration :: Decl dom -> Decl dom`
 
-We pattern match on the AST to find out if it is a data definition that have one constructor with one field. If so, then replaces the data keyword with a newtype keyword:
+We pattern match on the AST to find out if it is a data definition that have one constructor with one field. If so, then replaces the data keyword with a newtype keyword using the `.=` operator on the reference `declNewtype` that accesses the keyword of the type definition:
 
 ```
 changeDeclaration :: Decl dom -> Decl dom
