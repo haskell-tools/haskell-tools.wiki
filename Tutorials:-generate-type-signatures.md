@@ -64,7 +64,7 @@ Where the `generateTSFor` build up a representation of the type signature.
 generateTSFor :: GenerateSignatureDomain dom => GHC.Name -> GHC.Type -> LocalRefactor dom (TypeSignature dom)
 generateTSFor n t = mkTypeSignature (mkUnqualName' n) <$> generateTypeFor (-1) (dropForAlls t)
 ```
-The `mkTypeSignature` and `mkUnqualName` are annotated ast element builders (from [haskell-tools-ast-gen package](https://github.com/haskell-tools/haskell-tools/tree/master/src/ast-gen)) and `generateTypeFor ` generates the source-level type for a GHC internal type. `generateTypeFor :: GenerateSignatureDomain dom => Int -> GHC.Type -> LocalRefactor dom (AST.Type dom)`
+The `mkTypeSignature` and `mkUnqualName` are annotated ast element builders (from [haskell-tools-ast-gen package](https://github.com/haskell-tools/haskell-tools/tree/0.3/src/ast-gen)) and `generateTypeFor ` generates the source-level type for a GHC internal type. `generateTypeFor :: GenerateSignatureDomain dom => Int -> GHC.Type -> LocalRefactor dom (AST.Type dom)`
 
 
 I missed some functions, these can be found in repository [here](https://github.com/haskell-tools/haskell-tools/tree/0.3/tutorials/src/refactor/Language/Haskell/Tools/Refactor/GenerateTypeSignature.hs).
