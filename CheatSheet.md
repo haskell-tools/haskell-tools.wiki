@@ -1,8 +1,5 @@
 ## References
 
- * `element`: Get the unannotated version of an AST node. Use it to access child nodes.
- * `semantics`: Get the semantic information corresponding to an AST node.
- * `annotation`: Get both semantic and source information corresponding to an AST node.
  * References from AST: accessing child nodes of unannotated AST elements
 
 ### Generics
