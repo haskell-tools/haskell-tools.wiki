@@ -4,7 +4,7 @@ Refactorings in Haskell-tools are monadic functions that take a syntax tree (AST
 
 One important decision when writing a refactoring is whether we want to refactor elements in a selection or we want to refactor a whole module, package or project.
 
-If we want to create a refactoring that changes only one module, we can create a [local refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:LocalRefactoring) otherwise we must create an [ordinary refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:Refactoring). Of course if we don't need the monadic effects, we can define a pure function that works on the AST and call `return` to create a local or regular refactoring.
+If we want to create a refactoring that changes only one module, we can create a [local refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-RefactorBase.html#t:LocalRefactoring) otherwise we must create an [ordinary refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-RefactorBase.html#t:Refactoring). Of course if we don't need the monadic effects, we can define a pure function that works on the AST and call `return` to create a local or regular refactoring.
 
 If you would like to try out what you learned here, do [this exercise](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016). Or one of [our tutorials](https://github.com/haskell-tools/haskell-tools/wiki/Tutorials). If you would like to see real examples, check out the [predefined refactorings](https://github.com/haskell-tools/haskell-tools/tree/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined).
 
@@ -16,7 +16,7 @@ If you want to change AST fragments that are located at a particular place in th
 
 For example, to replace data type definitions with newtype definitions wherever possible, you can use the `modDecl & annList` reference, that accesses each declaration in the module. See the whole source code of the transformation [here](https://github.com/haskell-tools/haskell-tools/blob/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined/DataToNewtype.hs).
 
-[The API documentation for the complete list of references](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-0.3.0.0/Language-Haskell-Tools-AST-References.html)
+[The API documentation for the complete list of references](https://haskell-tools.github.io/api-documentation-improvements/api/haskell-tools-ast-0.3.0.1/Language-Haskell-Tools-AST-References.html)
 
 [Check out the reference tutorial](https://github.com/nboldi/references/wiki/References-Tutorial)
 
@@ -42,7 +42,7 @@ The Haskell syntax tree is quite complex with all the language features and exte
  - Patterns (simple patterns, record field matching)
  - Names (normal names and operators, qualified names and their parts)
 
-[The complete list of the different types of AST elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.0/Language-Haskell-Tools-AST-ElementTypes.html)
+[The complete list of the different types of AST elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.1/Language-Haskell-Tools-AST-ElementTypes.html)
 
 The AST elements are annotated with semantic and source-related information. The API we present here hides this complexity behind the definitions for generation and pattern matching or the references for accessing parts of the AST.
 
@@ -50,13 +50,13 @@ The AST elements are annotated with semantic and source-related information. The
 
 You can use the pattern synonyms we provide to pattern match on different AST elements. For example if you want to transform infix expressions, you can pattern match on `InfixApp rhs operator lhs`.
 
-[Check out pattern synonyms for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.0/Language-Haskell-Tools-AST-Match.html)
+[Check out pattern synonyms for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.1/Language-Haskell-Tools-AST-Match.html)
 
 ## Generating parts of the AST
 
 Each function that generates an AST element has the  defined above to generate parts of the AST. So if you have `lhs` and `rhs` expressions, and `operator`, you can construct an infix expression with `mkInfixApp rhs operator lhs`.
 
-[Check out generator functions for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.0/Language-Haskell-Tools-AST-Gen.html)
+[Check out generator functions for different elements](https://haskell-tools.github.io/master/api/haskell-tools-rewrite-0.3.0.1/Language-Haskell-Tools-AST-Gen.html)
 
 ## How to check semantic constraints?
 
@@ -73,11 +73,11 @@ Semantic information is stored in the AST nodes. The semantic information we cur
  - A list of implicitely imported names (Prelude) is available for `Module` elements.
  - A list of fields and associated values is available for `FieldWildcard` elements.
 
-[The access functions for these semantic information](https://haskell-tools.github.io/master/api/haskell-tools-ast-0.3.0.0/Language-Haskell-Tools-AST-SemaInfoClasses.html)
+[The access functions for these semantic information](https://haskell-tools.github.io/master/api/haskell-tools-ast-0.3.0.1/Language-Haskell-Tools-AST-SemaInfoClasses.html)
 
 ## How to run the generated refactoring?
 
-The [`tryRefactor` function](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-Prepare.html#v:tryRefactor) provides an easy way to test the defined refactoring. Refactorings that are accepted by our software can be registered in the [Perform module](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-Perform.html) and thus be used in the demo and command line tools as well as the coming editor integration.
+The [`tryRefactor` function](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-Prepare.html#v:tryRefactor) provides an easy way to test the defined refactoring. Refactorings that are accepted by our software can be registered in the [Perform module](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-Perform.html) and thus be used in the demo and command line tools as well as the coming editor integration.
 
 ## How to add monadic effects to the transformation?
 
@@ -85,11 +85,11 @@ The transformation can be easily extended by monadic effects. For example, see t
 
 ## How to change elements with multiplicity?
 
-Not every element has single children in an AST, for example, there can be multiple definitions in a module and it may or may not contain a module head (optional element). In the [ListOperations](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-ListOperations.html) module there are some useful functions for changing AST elements with multiplicity, for more information, see the documentation.
+Not every element has single children in an AST, for example, there can be multiple definitions in a module and it may or may not contain a module head (optional element). In the [ListOperations](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-ListOperations.html) module there are some useful functions for changing AST elements with multiplicity, for more information, see the documentation.
 
 ## How to import the definitions that I generate?
 
-If you work in the `LocalRefactor` monad, you can ask the framework to automatically import the definitions that you use in the changed AST. To do this, use the [`referenceName`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceName) and [`referenceOperator`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceOperator) functions.
+If you work in the `LocalRefactor` monad, you can ask the framework to automatically import the definitions that you use in the changed AST. To do this, use the [`referenceName`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.1/Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceName) and [`referenceOperator`](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.3.0.01Language-Haskell-Tools-Refactor-RefactorBase.html#v:referenceOperator) functions.
 
 ## Where to get help?
 
