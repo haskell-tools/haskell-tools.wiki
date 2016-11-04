@@ -6,7 +6,7 @@ One important decision when writing a refactoring is whether we want to refactor
 
 If we want to create a refactoring that changes only one module, we can create a [local refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:LocalRefactoring) otherwise we must create an [ordinary refactoring](https://haskell-tools.github.io/master/api/haskell-tools-refactor-0.2.0.0/Language-Haskell-Tools-Refactor-RefactorBase.html#t:Refactoring). Of course if we don't need the monadic effects, we can define a pure function that works on the AST and call `return` to create a local or regular refactoring.
 
-If you would like to try out what you learned here, do [this tutorial](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016). If you would like to see real examples, check out the [predefined refactorings](https://github.com/haskell-tools/haskell-tools/tree/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined).
+If you would like to try out what you learned here, do [this exercise](https://github.com/haskell-tools/haskell-tools/wiki/HaskellExchange2016). Or one of [our tutorials](https://github.com/haskell-tools/haskell-tools/wiki/Tutorials). If you would like to see real examples, check out the [predefined refactorings](https://github.com/haskell-tools/haskell-tools/tree/master/src/refactor/Language/Haskell/Tools/Refactor/Predefined).
 
 ## How to access the part of a large AST?
 
