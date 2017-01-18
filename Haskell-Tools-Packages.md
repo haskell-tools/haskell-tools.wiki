@@ -11,6 +11,11 @@ Haskell-tools Refactor (sub)framework:
 * **haskell-tools-rewrite**: A convenient way to build or deconstruct parts of the AST. Used for syntactical transformations of source code.
 * **haskell-tools-refactor**: Support for writing code transformations, that rely on both syntactic and semantic information.
 
-For example, when writing a code analyzer tool based on GHC, I only need to use **haskell-tools-ast**, **haskell-tools-ghc-backend**. If I'm interested in debugging, I might also use **haskell-tools-prettyprint**.
+Application packages:
 
-**This package structure is actual from version 0.3**
+* **haskell-tools-daemon**: A backend for the Haskell-tools Refactor that supports editor integration. It exposes an interface that can be accessed through socket communication. The protocol description can be found [here](https://github.com/haskell-tools/haskell-tools/blob/master/documentation/haskell-tools-refactoring-protocol.md).
+* **haskell-tools-cli**: A command-line interface for Haskell-tools Refactor. This can be used by scripts, or users who don't need editor integration. For an interactive usage, haskell-tools-daemon should be better.
+* **haskell-tools-demo**: A demo web application that shows the capabilities of Haskell-tools Refactor
+
+
+For example, when writing a code analyzer tool based on GHC, I only need to use **haskell-tools-ast**, **haskell-tools-ghc-backend**. If I'm interested in debugging, I might also use **haskell-tools-prettyprint**.
