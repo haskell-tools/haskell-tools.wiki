@@ -4,3 +4,4 @@
 - [Annotation handling](AnnotationHandling)
 - [Architecture of the tool](Architecture)
 - [Haskell Tools Packages and when to use them](Haskell-Tools-Packages)
+- [How to create editor bindings?](Create-Editor-Bindings)
