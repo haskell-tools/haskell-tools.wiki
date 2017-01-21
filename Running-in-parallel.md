@@ -13,4 +13,4 @@ There are also some technical problems:
 
 ## A compromise solution
 
-Handle some messages, that does not require GHC state, like `KeepAlive` outside, without accessing GHC state. These can run in parallel with the refactorings, that are single-threaded.
+Handle some messages, that does not require GHC state, like `KeepAlive` outside, without accessing GHC state. These can run in parallel with the refactorings, that are single-threaded. The user can issue multiple refactoring commands and these will be handled sequentially.
