@@ -31,3 +31,5 @@ data Expr dom stage
   - When breaking on the same precedence break from right to left.
   - Can always break on the `=` sign, if this gives more room.
   - After a break align the next row to two spaces from the start of the expression.
+
+Some reading: [haskell-style-guide](https://github.com/tibbe/haskell-style-guide/blob/master/haskell-style.md)
