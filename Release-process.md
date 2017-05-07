@@ -1,5 +1,6 @@
-The following tests and operations must be done before each release:
+The following tests and operations must be done before each 
 
+ - Bump the version.
  - Run the unit tests with `stack test`
  - Check that the CI servers also correctly run the tests
  - Check that the project can be built with latest stackage snapshot.
