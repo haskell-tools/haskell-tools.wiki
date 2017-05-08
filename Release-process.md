@@ -1,6 +1,7 @@
 The following tests and operations must be done before each 
 
  - Bump the version.
+ - Update CHANGELOG.MD
  - Run the unit tests with `stack test`
  - Check that the CI servers also correctly run the tests
  - Check that the project can be built with latest stackage snapshot.
@@ -16,7 +17,6 @@ The following tests and operations must be done before each
    - Format the results as a list of `package-version;result[;issue-num]`
  - Run `stack sdist`, check if there is no error
  - Delete the source code folders, extract the produced zips and check if everything compiles and no test files are missing. Run the tests.
- - Update CHANGELOG.MD
  - Upload every zip file to [hackage](http://hackage.haskell.org/)
  - Refresh the demo
  - Create a new release on github
