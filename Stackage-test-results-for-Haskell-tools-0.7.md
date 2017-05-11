@@ -11,9 +11,9 @@ Results totals (without build failures)
 
 Type of result | Amount | Percentage
 ------------ | ------------- | -----------
-OK | 1727 | 83.9%
-Loading error | 297 | 14.4%
-Wrong code | 35 | 1.7%
+OK | 1813 | 88.3%
+Loading error | 202 | 9.8%
+Wrong code | 39 | 1.9%
 
 All results (with issue codes)
 -----------
@@ -35,7 +35,7 @@ aeson-1.0.2.1;RefactError ; #281
 aeson-better-errors-0.9.1.0;OK ; 
 aeson-casing-0.1.0.5;OK ; 
 aeson-compat-0.3.6;OK ; 
-aeson-diff-1.1.0.2;RefactError ; #396
+aeson-diff-1.1.0.2;OK ; 
 aeson-extra-0.4.0.0;OK ; 
 aeson-generic-compat-0.0.1.0;OK ; 
 aeson-injector-1.0.7.0;OK ; 
@@ -120,7 +120,7 @@ amazonka-rekognition-1.4.5;OK ;
 amazonka-route53-1.4.5;WrongCodeError ; #314
 amazonka-route53-domains-1.4.5;OK ; 
 amazonka-s3-1.4.5;RefactError ; #277
-amazonka-s3-streaming-0.1.0.4;RefactError ; #396
+amazonka-s3-streaming-0.1.0.4;OK ; 
 amazonka-sdb-1.4.5;OK ; 
 amazonka-servicecatalog-1.4.5;OK ; 
 amazonka-ses-1.4.5;OK ; 
@@ -163,7 +163,7 @@ async-2.1.1.1;OK ;
 async-dejafu-0.1.3.0;OK ; 
 async-extra-0.1.0.0;OK ; 
 async-refresh-0.2.0;OK ; 
-async-refresh-tokens-0.1.0;RefactError ; #396 
+async-refresh-tokens-0.1.0 ;BuildFailure ; 
 atom-basic-0.2.4;OK ; 
 atom-conduit-0.4.0.1;OK ; 
 atomic-primops-0.8.0.4;OK ; 
@@ -180,7 +180,7 @@ auto-update-0.1.4;OK ;
 autoexporter-1.0.0;OK ; 
 avers-0.0.17.1;RefactError ; #301
 avers-api-0.0.18.0;OK ; 
-avers-api-docs-0.0.18.0;RefactError ; #396
+avers-api-docs-0.0.18.0;OK ; 
 avers-server-0.0.18.0;OK ; 
 avwx-0.3.0.2;OK ; 
 b9-0.5.31;OK ; 
@@ -205,7 +205,7 @@ benchpress-0.2.2.9;OK ;
 bencode-0.6.0.0;OK ; 
 bento-0.1.0;BuildFailure ; 
 between-0.11.0.0;OK ; 
-bibtex-0.1.0.6;RefactError ; #396
+bibtex-0.1.0.6;OK ; 
 bifunctors-5.4.2;RefactError ; #304
 bimap-0.3.3;OK ; 
 bimap-server-0.1.0.1;BuildFailure ; 
@@ -231,7 +231,7 @@ biofastq-0.1;OK ;
 biopsl-0.4;OK ; 
 bitarray-0.0.1.1;OK ; 
 bitcoin-api-0.12.1;BuildFailure ; 
-bitcoin-api-extra-0.9.1;RefactError ; #396
+bitcoin-api-extra-0.9.1;OK ; 
 bitcoin-block-0.13.1;OK ; 
 bitcoin-script-0.11.1;OK ; 
 bitcoin-tx-0.13.1;OK ; 
@@ -253,7 +253,7 @@ BlogLiterately-diagrams-0.2.0.5;BuildFailure ;
 bloodhound-0.12.1.0;BuildFailure ; 
 blosum-0.1.1.4;OK ; 
 bmp-1.2.6.3;OK ; 
-board-games-0.1.0.6;RefactError ; #396
+board-games-0.1.0.6;OK ; 
 boltzmann-samplers-0.1.0.0;BuildFailure ; 
 bookkeeping-0.2.1.1;OK ; 
 bool-extras-0.4.0;OK ; 
@@ -315,7 +315,7 @@ cassava-0.4.5.1;OK ;
 cassava-conduit-0.3.5.1;OK ; 
 cassava-megaparsec-0.1.0;OK ; 
 cassette-0.1.0;OK ; 
-cayley-client-0.4.1;RefactError ; #396
+cayley-client-0.4.1;OK ; 
 cereal-0.5.4.0;OK ; 
 cereal-conduit-0.7.3;OK ; 
 cereal-text-0.1.0.2;OK ; 
@@ -369,8 +369,8 @@ clumpiness-0.17.0.0;OK ;
 ClustalParser-1.2.1;OK ; 
 clustering-0.3.1;BuildFailure ; 
 cmark-0.5.5.1;BuildFailure ; 
-cmark-highlight-0.2.0.0;RefactError ; #396
-cmark-lucid-0.1.0.0;RefactError ; #396
+cmark-highlight-0.2.0.0;OK ; 
+cmark-lucid-0.1.0.0;OK ; 
 cmdargs-0.10.17;OK ; 
 code-builder-0.1.3;OK ; 
 code-page-0.1.3;RefactError ; #300
@@ -462,7 +462,7 @@ cubicbezier-0.5.0.0;WrongCodeError ; #305
 cubicspline-0.1.2;BuildFailure ; 
 cue-sheet-0.1.0;OK ; 
 curl-1.3.8;BuildFailure ; 
-cutter-0.0;RefactError ; #396
+cutter-0.0;OK ; 
 darcs-2.12.5;BuildFailure ; 
 data-accessor-0.2.2.7;OK ; 
 data-accessor-mtl-0.2.0.4;OK ; 
@@ -477,7 +477,7 @@ data-default-class-0.1.2.0;OK ;
 data-default-instances-containers-0.0.1;OK ; 
 data-default-instances-dlist-0.0.1;OK ; 
 data-default-instances-old-locale-0.0.1;OK ; 
-data-dword-0.3.1;RefactError ; #396
+data-dword-0.3.1;OK ; 
 data-endian-0.1.1;OK ; 
 data-fix-0.0.4;OK ; 
 data-has-0.2.1.0;OK ; 
@@ -490,8 +490,8 @@ data-or-1.0.0.5;OK ;
 data-ordlist-0.4.7.0;OK ; 
 data-ref-0.0.1.1;OK ; 
 data-reify-0.6.1;OK ; 
-data-serializer-0.3;RefactError ; #396
-data-textual-0.3.0.2;RefactError ; #396
+data-serializer-0.3;OK ; 
+data-textual-0.3.0.2;OK ; 
 datasets-0.2.1;RefactError ; #306
 dataurl-0.1.0.0;RefactError ; #302
 DAV-1.3.1;OK ; 
@@ -547,9 +547,9 @@ djinn-lib-0.0.1.2;OK ;
 dlist-0.8.0.2;OK ; 
 dlist-instances-0.1.1.1;OK ; 
 dmenu-0.3.1.1;OK ; 
-dmenu-pkill-0.1.0.1;RefactError ; #396
-dmenu-pmount-0.1.0.1;RefactError ; #396
-dmenu-search-0.1.0.1;RefactError ; #396
+dmenu-pkill-0.1.0.1;OK ; 
+dmenu-pmount-0.1.0.1;OK ; 
+dmenu-search-0.1.0.1;OK ; 
 dns-2.0.10;BuildFailure ; 
 do-list-1.0.1;OK ; 
 dockerfile-0.1.0.1;OK ; 
@@ -574,9 +574,9 @@ dyre-0.8.12;OK ;
 Earley-0.11.0.1;OK ; 
 easy-file-0.2.1;OK ; 
 Ebnf2ps-1.0.15;BuildFailure ; 
-echo-0.1.3;RefactError ; #396
+echo-0.1.3;OK ; 
 ed25519-0.0.5.0;BuildFailure ; 
-ede-0.2.8.7;RefactError ; #396
+ede-0.2.8.7;OK ; 
 EdisonAPI-1.3.1;OK ; 
 EdisonCore-1.3.1.1;WrongCodeError ; #397
 edit-distance-0.2.2.1;BuildFailure ; 
@@ -586,11 +586,11 @@ effect-handlers-0.1.0.8;OK ;
 effin-0.3.0.2;OK ; 
 either-4.4.1.1;OK ; 
 either-unwrap-1.1;OK ; 
-ekg-0.4.0.13;RefactError ; #396
+ekg-0.4.0.13;OK ; 
 ekg-core-0.1.1.1;RefactError ; #300
-ekg-json-0.1.0.5;RefactError ; #396
-ekg-statsd-0.2.1.0;RefactError ; #396
-ekg-wai-0.1.0.1;RefactError ; #396
+ekg-json-0.1.0.5;OK ; 
+ekg-statsd-0.2.1.0;OK ; 
+ekg-wai-0.1.0.1;OK ; 
 elerea-2.9.0;OK ; 
 elm-bridge-0.4.0;RefactError ; #301
 elm-core-sources-1.0.0;RefactError ; #306
@@ -612,18 +612,18 @@ envparse-0.4;OK ;
 envy-1.3.0.2;OK ; 
 epub-metadata-4.5;OK ; 
 eq-4.0.4;OK ; 
-equal-files-0.0.5.3;RefactError ; #396
+equal-files-0.0.5.3;OK ; 
 equivalence-0.3.2;OK ; 
 erf-2.0.0.0;OK ; 
 errors-2.1.3;OK ; 
 ersatz-0.3.1;OK ; 
 esqueleto-2.5.1;OK ; 
-etc-0.0.0.2;RefactError ; #396 
+etc-0.0.0.2 ;BuildFailure ; 
 etcd-1.0.5;OK ; 
 ether-0.4.2.0;WrongCodeError ; #336
 euphoria-0.8.0.0;OK ; 
 event-0.1.4;OK ; 
-event-list-0.1.1.3;RefactError ; #396 
+event-list-0.1.1.3 ;BuildFailure ; 
 eventstore-0.14.0.2;BuildFailure ; 
 exact-combinatorics-0.2.0.8;OK ; 
 exact-pi-0.4.1.2;OK ; 
@@ -641,7 +641,7 @@ extensible-0.3.7;WrongCodeError ; #336
 extensible-effects-1.11.0.4;BuildFailure ; 
 extensible-exceptions-0.1.1.4;OK ; 
 extra-1.5.2;OK ; 
-extract-dependencies-0.2.0.1;RefactError ; #396
+extract-dependencies-0.2.0.1;OK ; 
 fail-4.9.0.0;OK ; 
 farmhash-0.1.0.5;BuildFailure ; 
 fast-builder-0.0.0.6;RefactError ; C#308
@@ -650,12 +650,12 @@ fast-logger-2.4.10;OK ;
 fast-math-1.0.2;OK ; 
 fasta-0.10.4.2;OK ; 
 fay-0.23.1.16;RefactError ; #307
-fay-base-0.20.0.1;RefactError ; #396
-fay-builder-0.2.0.5;RefactError ; #396
-fay-dom-0.5.0.1;RefactError ; #396
-fay-jquery-0.6.1.0;RefactError ; #396
-fay-text-0.3.2.2;RefactError ; #396
-fay-uri-0.2.0.0;RefactError ; #396 
+fay-base-0.20.0.1;RefactError ; #337
+fay-builder-0.2.0.5;OK ; 
+fay-dom-0.5.0.1;RefactError ; #303
+fay-jquery-0.6.1.0;RefactError ; #303
+fay-text-0.3.2.2;RefactError ; #303
+fay-uri-0.2.0.0 ;BuildFailure ; 
 fclabels-2.0.3.2;OK ; 
 feature-flags-0.1.0.1;OK ; 
 feed-0.3.12.0;OK ; 
@@ -673,7 +673,7 @@ fingertree-0.1.1.0;OK ;
 fingertree-psqueue-0.3;OK ; 
 finite-typelits-0.1.2.0;OK ; 
 fixed-0.2.1.1;OK ; 
-fixed-length-0.2;RefactError ; #396
+fixed-length-0.2;OK ; 
 fixed-vector-0.9.0.0;OK ; 
 fixed-vector-hetero-0.3.1.1;OK ; 
 flac-0.1.1;BuildFailure ; 
@@ -732,7 +732,7 @@ ghc-boot-th-8.0.2;OK ;
 ghc-events-0.4.4.0;OK ; 
 ghc-exactprint-0.5.3.0;OK ; 
 ghc-heap-view-0.5.9;BuildFailure ; 
-ghc-mod-5.7.0.0;RefactError ; #396
+ghc-mod-5.7.0.0;RefactError ; #301
 ghc-paths-0.1.0.9;RefactError ; #310
 ghc-prim-0.5.0.0;RefactError ; #358
 ghc-prof-1.3.0.2;OK ; 
@@ -765,7 +765,7 @@ gipeda-0.3.3.2;BuildFailure ;
 giphy-api-0.5.2.0;OK ; 
 git-0.2.0;OK ; 
 github-0.15.0;RefactError ; #306
-github-release-1.0.2;RefactError ; #396
+github-release-1.0.2;OK ; 
 github-types-0.2.1;OK ; 
 github-webhook-handler-0.0.8;OK ; 
 github-webhook-handler-snap-0.0.7;OK ; 
@@ -787,7 +787,7 @@ gloss-1.10.2.5;OK ;
 gloss-rendering-1.10.3.5;OK ; 
 GLURaw-2.0.0.3;OK ; 
 GLUT-2.7.0.12;OK ; 
-gnuplot-0.5.4.1;RefactError ; #396
+gnuplot-0.5.4.1;OK ; 
 gogol-0.1.1;OK ; 
 gogol-adexchange-buyer-0.1.1;OK ; 
 gogol-adexchange-seller-0.1.1;OK ; 
@@ -917,12 +917,12 @@ hackernews-1.1.1.0;OK ;
 haddock-library-1.4.3;OK ; 
 hailgun-0.4.1.3;OK ; 
 hailgun-simple-0.1.0.0;OK ; 
-hakyll-4.9.5.1;RefactError ; #396
+hakyll-4.9.5.1;OK ; 
 half-0.2.2.3;OK ; 
 hamilton-0.1.0.0;BuildFailure ; 
 hamlet-1.2.0;OK ; 
 HandsomeSoup-0.4.2;OK ; 
-handwriting-0.1.0.3;RefactError ; #396
+handwriting-0.1.0.3;OK ; 
 hapistrano-0.2.1.2;OK ; 
 happstack-authenticate-2.3.4.7;RefactError ; #306
 happstack-clientsession-7.3.1;OK ; 
@@ -967,7 +967,7 @@ hasql-0.19.16;BuildFailure ;
 hasql-migration-0.1.3;BuildFailure ; 
 hasql-transaction-0.5;BuildFailure ; 
 hastache-0.6.1;BuildFailure ; 
-hasty-hamiltonian-1.3.0;RefactError ; #396
+hasty-hamiltonian-1.3.0;OK ; 
 HaTeX-3.17.2.0;OK ; 
 hatex-guide-1.3.1.6;OK ; 
 haxl-0.5.0.0;RefactError ; #311
@@ -1016,13 +1016,13 @@ hjsmin-0.2.0.2;OK ;
 hjson-1.3.2;OK ; 
 hjsonpointer-1.1.1;OK ; 
 hjsonschema-1.5.0.1;BuildFailure ; 
-hledger-1.1;RefactError ; #396
-hledger-api-1.1;RefactError ; #396
+hledger-1.1;OK ; 
+hledger-api-1.1;OK ; 
 hledger-iadd-1.2.1;BuildFailure ; 
-hledger-interest-1.5.1;RefactError ; #396
-hledger-lib-1.1;RefactError ; #396
+hledger-interest-1.5.1;OK ; 
+hledger-lib-1.1;WrongCodeError ; #397
 hledger-ui-1.1.2;BuildFailure ; 
-hledger-web-1.1;RefactError ; #396
+hledger-web-1.1;RefactError ; Compiling modules. This may take some time. Please wait. Loaded module: Settings.Development Loaded module: Settings Source code problem: tested-package\Settings\StaticFiles.hs:31:20: error:     * Exception when trying to run compile-time code:         static: getDirectoryContents:findFirstFile: does not exist (A rendszer nem tal lja a megadott el‚r‚si utat.)       Code: embed staticDir     * In the untyped splice: $(Static.embed staticDir) 
 hlibgit2-0.18.0.16;BuildFailure ; 
 hlibsass-0.1.6.0;BuildFailure ; 
 hlint-1.9.41;OK ; 
@@ -1110,8 +1110,8 @@ html-1.0.1.2;OK ;
 html-conduit-1.2.1.1;OK ; 
 html-email-validate-0.2.0.0;OK ; 
 htoml-1.0.0.3;OK ; 
-HTTP-4000.3.6;RefactError ; #396
-http-api-data-0.3.7;RefactError ; #396
+HTTP-4000.3.6;OK ; 
+http-api-data-0.3.7;RefactError ; #302
 http-client-0.5.6.1;OK ; 
 http-client-openssl-0.2.0.5;BuildFailure ; 
 http-client-tls-0.3.4.1;OK ; 
@@ -1240,11 +1240,11 @@ JuicyPixels-extra-0.1.1;OK ;
 JuicyPixels-scale-dct-0.1.1.2;BuildFailure ; 
 jvm-0.1.2;BuildFailure ; 
 jvm-streaming-0.1;BuildFailure ; 
-jwt-0.7.2;RefactError ; #396
+jwt-0.7.2;OK ; 
 kan-extensions-5.0.1;OK ; 
 kansas-comet-0.4;OK ; 
 katip-0.3.1.4;BuildFailure ; 
-katip-elasticsearch-0.3.0.2;RefactError ; #396
+katip-elasticsearch-0.3.0.2;OK ; 
 kawhi-0.2.3;OK ; 
 kdt-0.2.4;OK ; 
 keter-1.4.3.2;BuildFailure ; 
@@ -1259,7 +1259,7 @@ labels-0.3.2;RefactError ; #301
 lackey-0.4.2;OK ; 
 language-c-0.5.0;RefactError ; #300
 language-c-quote-0.11.7.3;RefactError ; #281
-language-dockerfile-0.3.5.0;RefactError ; #396
+language-dockerfile-0.3.5.0;RefactError ; #262
 language-ecmascript-0.17.1.0;BuildFailure ; 
 language-fortran-0.5.1;RefactError ; #300
 language-glsl-0.2.0;OK ; 
@@ -1276,7 +1276,7 @@ largeword-1.2.5;OK ;
 latex-0.1.0.3;OK ; 
 lattices-1.5.0;OK ; 
 lazy-csv-0.5.1;OK ; 
-lazyio-0.1.0.4;RefactError ; #396
+lazyio-0.1.0.4;OK ; 
 lca-0.3;OK ; 
 leapseconds-announced-2017;OK ; 
 lens-4.15.1;BuildFailure ; 
@@ -1298,7 +1298,7 @@ libgit-0.3.1;OK ;
 libinfluxdb-0.0.4;OK ; 
 libmpd-0.9.0.6;BuildFailure ; 
 libnotify-0.2;BuildFailure ; 
-librato-0.2.0.1;RefactError ; #396
+librato-0.2.0.1;OK ; 
 libsystemd-journal-1.4.1;BuildFailure ; 
 LibZip-1.0.1;BuildFailure ; 
 licensor-0.2.0;OK ; 
@@ -1336,10 +1336,10 @@ lucid-2.9.8.1;OK ;
 lucid-svg-0.7.0.0;OK ; 
 lzma-conduit-1.1.3.1;BuildFailure ; 
 machines-0.6.2;OK ; 
-machines-binary-0.3.0.3;RefactError ; #396
-machines-directory-0.2.1.0;RefactError ; #396 
-machines-io-0.2.0.13;RefactError ; #396
-machines-process-0.2.0.8;RefactError ; #396
+machines-binary-0.3.0.3;OK ; 
+machines-directory-0.2.1.0 ;BuildFailure ; 
+machines-io-0.2.0.13;OK ; 
+machines-process-0.2.0.8;OK ; 
 magic-1.1;BuildFailure ; 
 magicbane-0.1.1;BuildFailure ; 
 mainland-pretty-0.4.1.4;OK ; 
@@ -1354,20 +1354,20 @@ marvin-0.2.3;BuildFailure ;
 marvin-interpolate-1.1.1;OK ; 
 math-functions-0.2.1.0;OK ; 
 mathexpr-0.3.0.0;OK ; 
-matplotlib-0.4.3;RefactError ; #396
+matplotlib-0.4.3;OK ; 
 matrices-0.4.4;OK ; 
 matrix-0.3.5.0;OK ; 
 matrix-market-attoparsec-0.1.0.7;OK ; 
 maximal-cliques-0.1.1;OK ; 
 mbox-0.3.3;OK ; 
-mbox-utility-0.0;RefactError ; #396
+mbox-utility-0.0;OK ; 
 mcmc-types-1.0.3;OK ; 
-mediabus-0.3.3.0;RefactError ; #396
-mediabus-rtp-0.3.2.1;RefactError ; #396
+mediabus-0.3.3.0;RefactError ; #344
+mediabus-rtp-0.3.2.1;RefactError ; #344
 median-stream-0.7.0.0;OK ; 
 mega-sdist-0.3.0.2;OK ; 
 megaparsec-5.2.0;OK ; 
-memory-0.14.5;RefactError ; #396
+memory-0.14.5;RefactError ; #361
 MemoTrie-0.6.7;RefactError ; #342
 mersenne-random-1.0.0.1;OK ; 
 mersenne-random-pure64-0.2.2.0;RefactError ; #300
@@ -1385,13 +1385,13 @@ microlens-ghc-0.4.8.0;OK ;
 microlens-mtl-0.1.10.0;OK ; 
 microlens-platform-0.3.8.0;OK ; 
 microlens-th-0.4.1.1;OK ; 
-midi-0.2.2.1;RefactError ; #396
-midi-music-box-0.0.0.3;RefactError ; #396
+midi-0.2.2.1;OK ; 
+midi-music-box-0.0.0.3;OK ; 
 mighty-metropolis-1.2.0;OK ; 
 mime-mail-0.4.13.1;OK ; 
 mime-mail-ses-0.3.2.3;OK ; 
 mime-types-0.1.0.7;OK ; 
-minio-hs-0.2.1;RefactError ; #396
+minio-hs-0.2.1;OK ; 
 mintty-0.1.1;BuildFailure ; 
 misfortune-0.1.1.2;BuildFailure ; 
 missing-foreign-0.1.1;OK ; 
@@ -1412,7 +1412,7 @@ monad-logger-json-0.1.0.0;OK ;
 monad-logger-prefix-0.1.6;OK ; 
 monad-logger-syslog-0.1.3.0;BuildFailure ; 
 monad-loops-0.4.3;OK ; 
-monad-metrics-0.1.0.2;RefactError ; #396
+monad-metrics-0.1.0.2;OK ; 
 monad-par-0.3.4.8;WrongCodeError ; #395
 monad-par-extras-0.3.3;OK ; 
 monad-parallel-0.7.2.2;OK ; 
@@ -1453,7 +1453,7 @@ multistate-0.7.1.1;BuildFailure ;
 murmur-hash-0.1.0.9;OK ; 
 mushu-0.1.1;BuildFailure ; 
 MusicBrainz-0.2.4;OK ; 
-mustache-2.1.3;RefactError ; #396
+mustache-2.1.3;OK ; 
 mutable-containers-0.3.3;OK ; 
 mwc-probability-1.3.0;OK ; 
 mwc-random-0.13.6.0;OK ; 
@@ -1485,7 +1485,7 @@ network-carbon-1.0.9;OK ;
 network-conduit-tls-1.2.2;OK ; 
 network-house-0.1.0.2;OK ; 
 network-info-0.2.0.8;RefactError ; #300
-network-ip-0.3;RefactError ; #396
+network-ip-0.3;OK ; 
 network-msgpack-rpc-0.0.3;OK ; 
 network-multicast-0.2.0;RefactError ; #300
 Network-NineP-0.4.1;BuildFailure ; 
@@ -1512,11 +1512,11 @@ NoTrace-0.3.0.1;OK ;
 nsis-0.3.1;OK ; 
 numbers-3000.2.0.1;OK ; 
 numeric-extras-0.1;OK ; 
-numeric-prelude-0.4.2;RefactError ; #396
+numeric-prelude-0.4.2;WrongCodeError ; #236
 numeric-quest-0.2.0.1;WrongCodeError ; #305
 NumInstances-1.4;OK ; 
 numtype-dk-0.5.0.1;OK ; 
-oanda-rest-api-0.3.0.0;RefactError ; #396
+oanda-rest-api-0.3.0.0;RefactError ; #262
 objective-1.1.1;OK ; 
 ObjectName-1.1.0.1;OK ; 
 octane-0.18.3;RefactError ; #343
@@ -1551,14 +1551,14 @@ optparse-simple-0.0.3;OK ;
 optparse-text-0.1.1.0;OK ; 
 osdkeys-0.0;BuildFailure ; 
 overloaded-records-0.4.2.0;OK ; 
-package-description-remote-0.2.0.0;RefactError ; #396
+package-description-remote-0.2.0.0;OK ; 
 packdeps-0.4.3;OK ; 
 pager-0.1.1.0;BuildFailure ; 
-pagerduty-0.0.8;RefactError ; #396
+pagerduty-0.0.8;RefactError ; #301
 pagination-0.1.1;OK ; 
 palette-0.1.0.4;OK ; 
-pandoc-1.19.2.1;RefactError ; #396
-pandoc-citeproc-0.10.4.1;RefactError ; #396
+pandoc-1.19.2.1;OK ; 
+pandoc-citeproc-0.10.4.1;WrongCodeError ; #395
 pandoc-types-1.17.0.5;OK ; 
 pango-0.13.3.1;BuildFailure ; 
 parallel-3.2.1.1;OK ; 
@@ -1570,7 +1570,7 @@ ParsecTools-0.0.2.0;OK ;
 parsers-0.12.4;OK ; 
 partial-handler-1.0.2;OK ; 
 partial-isomorphisms-0.2.2;OK ; 
-patat-0.5.1.2;RefactError ; #396
+patat-0.5.1.2;OK ; 
 path-0.5.13;RefactError ; #306
 path-extra-0.0.3;OK ; 
 path-io-1.2.2;OK ; 
@@ -1637,7 +1637,7 @@ pointless-fun-1.1.0.6;OK ;
 poly-arity-0.1.0;OK ; 
 polynomials-bernstein-1.1.2;WrongCodeError ; #305
 polyparse-1.12;OK ; 
-pooled-io-0.0.2.1;RefactError ; #396
+pooled-io-0.0.2.1;OK ; 
 posix-paths-0.2.1.1;BuildFailure ; 
 posix-realtime-0.0.0.4;BuildFailure ; 
 post-mess-age-0.2.1.0;OK ; 
@@ -1682,11 +1682,11 @@ prometheus-client-0.1.1;OK ;
 prometheus-metrics-ghc-0.1.1;OK ; 
 prompt-0.1.1.2;OK ; 
 proto-lens-0.2.0.1;OK ; 
-proto-lens-arbitrary-0.1.0.2;RefactError ; #396
+proto-lens-arbitrary-0.1.0.2;OK ; 
 proto-lens-combinators-0.1.0.6;BuildFailure ; 
-proto-lens-descriptors-0.2.0.1;RefactError ; #396
-proto-lens-optparse-0.1.0.2;RefactError ; #396
-proto-lens-protoc-0.2.0.1;RefactError ; #396
+proto-lens-descriptors-0.2.0.1;OK ; 
+proto-lens-optparse-0.1.0.2;OK ; 
+proto-lens-protoc-0.2.0.1;OK ; 
 protobuf-0.2.1.1;OK ; 
 protobuf-simple-0.1.0.4;OK ; 
 protocol-buffers-2.4.0;OK ; 
@@ -1820,10 +1820,10 @@ s3-signer-0.3.0.0;OK ;
 safe-0.3.14;OK ; 
 safe-exceptions-0.1.5.0;OK ; 
 safe-exceptions-checked-0.1.0;OK ; 
-safecopy-0.9.3.1;RefactError ; #396
+safecopy-0.9.3.1;OK ; 
 SafeSemaphore-0.10.1;WrongCodeError ; #305
 sample-frame-0.0.3;OK ; 
-sample-frame-np-0.0.4.1;RefactError ; #396
+sample-frame-np-0.0.4.1;OK ; 
 sampling-0.3.2;OK ; 
 sandi-0.4.0;OK ; 
 sandman-0.2.0.1;OK ; 
@@ -1834,7 +1834,7 @@ scalpel-core-0.5.1;OK ;
 scanner-0.2;OK ; 
 scientific-0.3.4.12;OK ; 
 scotty-0.11.0;OK ; 
-scrape-changes-0.1.0.5;RefactError ; #396
+scrape-changes-0.1.0.5;OK ; 
 scrypt-0.5.0;OK ; 
 sdl2-2.2.0;BuildFailure ; 
 sdl2-gfx-0.2;BuildFailure ; 
@@ -1866,19 +1866,19 @@ servant-JuicyPixels-0.3.0.2;OK ;
 servant-lucid-0.7.1;RefactError ; #281
 servant-mock-0.8.1.1;BuildFailure ; 
 servant-purescript-0.6.0.0;OK ; 
-servant-ruby-0.2.1.0;RefactError ; #396
+servant-ruby-0.2.1.0;OK ; 
 servant-server-0.9.1.1;BuildFailure ; 
 servant-static-th-0.1.0.3;RefactError ; #306
 servant-subscriber-0.5.0.3;OK ; 
 servant-swagger-1.1.2;OK ; 
-servant-swagger-ui-0.2.2.2.2.8;RefactError ; #396
+servant-swagger-ui-0.2.2.2.2.8;RefactError ; #306
 servant-yaml-0.1.0.0;OK ; 
 serversession-1.0.1;OK ; 
 serversession-backend-acid-state-1.0.3;OK ; 
 serversession-frontend-wai-1.0;OK ; 
 serversession-frontend-yesod-1.0;OK ; 
 servius-1.2.0.2;OK ; 
-set-cover-0.0.8;RefactError ; #396
+set-cover-0.0.8;OK ; 
 set-monad-0.2.0.0;OK ; 
 setenv-0.1.1.3;OK ; 
 setlocale-1.0.0.4;RefactError ; #300 
@@ -1892,7 +1892,7 @@ ShellCheck-0.4.6;OK ;
 shelly-1.6.8.3;OK ; 
 shortcut-links-0.4.2.0;OK ; 
 should-not-typecheck-2.1.0;OK ; 
-show-prettyprint-0.1.2;RefactError ; #396
+show-prettyprint-0.1.2;OK ; 
 sibe-0.2.0.4;BuildFailure ; 
 signal-0.1.0.3;OK ; 
 silently-1.2.5;OK ; 
@@ -1948,7 +1948,7 @@ Spock-lucid-0.3.0.0;OK ;
 Spock-worker-0.3.1.0;RefactError ; #302
 spool-0.1;OK ; 
 spoon-0.3.1;OK ; 
-spreadsheet-0.1.3.4;RefactError ; #396
+spreadsheet-0.1.3.4;OK ; 
 sql-words-0.1.4.1;OK ; 
 sqlite-simple-0.4.13.0;OK ; 
 sqlite-simple-errors-0.6.0.0;OK ; 
@@ -1956,8 +1956,8 @@ srcloc-0.5.1.0;OK ;
 stache-0.2.2;RefactError ; #277
 stack-run-auto-0.1.1.4;BuildFailure ; 
 stack-type-0.1.0.0;OK ; 
-stackage-curator-0.14.5;RefactError ; #396
-stackage-query-0.1.0;RefactError ; #396
+stackage-curator-0.14.5;OK ; 
+stackage-query-0.1.0;OK ; 
 stackage-types-1.2.0;OK ; 
 state-plus-0.1.3;OK ; 
 stateref-0.3;OK ; 
@@ -1983,16 +1983,16 @@ storable-complex-0.2.2;OK ;
 storable-endian-0.2.6;OK ; 
 storable-record-0.0.3.1;OK ; 
 storable-tuple-0.0.3.2;OK ; 
-storablevector-0.2.12;RefactError ; #396
-storablevector-carray-0.0;RefactError ; #396
-store-0.4.2;RefactError ; #396
+storablevector-0.2.12;OK ; 
+storablevector-carray-0.0;OK ; 
+store-0.4.2;RefactError ; #403
 store-core-0.4;OK ; 
 Strafunski-StrategyLib-5.0.0.10;OK ; 
 stratosphere-0.4.2;RefactError ; Compiling modules. This may take some time. Please wait. Source code problem: tested-package\tests\HLint.hs:1:8: error:     File name does not match module name:     Saw: `Main'     Expected: `HLint' 
 streaming-0.1.4.5;OK ; 
 streaming-bytestring-0.1.4.6;WrongCodeError ; #397
 streaming-commons-0.1.17;RefactError ; #281
-streaming-utils-0.1.4.7;RefactError ; #396
+streaming-utils-0.1.4.7;OK ; 
 streaming-wai-0.1.1;OK ; 
 streamproc-1.6.2;OK ; 
 streams-3.3;OK ; 
@@ -2030,7 +2030,7 @@ system-filepath-0.4.13.4;BuildFailure ;
 system-posix-redirect-1.1.0.1;BuildFailure ; 
 syz-0.2.0.0;OK ; 
 tabular-0.2.2.7;OK ; 
-tagchup-0.4.0.5;RefactError ; #396
+tagchup-0.4.0.5;OK ; 
 tagged-0.8.5;OK ; 
 tagged-binary-0.2.0.0;OK ; 
 tagged-identity-0.1.1;OK ; 
@@ -2068,7 +2068,7 @@ tce-conf-1.3;OK ;
 tcp-streams-0.6.0.0;OK ; 
 tcp-streams-openssl-0.6.0.0;BuildFailure ; 
 tdigest-0.1;OK ; 
-tdigest-Chart-0;RefactError ; #396
+tdigest-Chart-0;OK ; 
 telegram-api-0.6.1.1;OK ; 
 template-0.2.0.10;OK ; 
 template-haskell-2.11.1.0;RefactError ; #358
@@ -2095,12 +2095,12 @@ text-conversions-0.3.0;OK ;
 text-format-0.3.1.1;OK ; 
 text-generic-pretty-1.2.1;OK ; 
 text-icu-0.7.0.1;BuildFailure ; 
-text-latin1-0.3;RefactError ; #396
+text-latin1-0.3;OK ; 
 text-ldap-0.1.1.8;BuildFailure ; 
 text-manipulate-0.2.0.1;OK ; 
 text-metrics-0.2.0;OK ; 
 text-postgresql-0.0.2.2;OK ; 
-text-printer-0.5;RefactError ; #396
+text-printer-0.5;OK ; 
 text-region-0.1.0.1;OK ; 
 text-show-3.4.1.1;RefactError ; #281 
 text-show-instances-3.5;RefactError ; #281
@@ -2168,8 +2168,8 @@ tuples-homogenous-h98-0.1.1.0;OK ;
 turtle-1.3.3;OK ; 
 turtle-options-0.1.0.4;OK ; 
 twitter-feed-0.2.0.11;OK ; 
-twitter-types-0.7.2.2;RefactError ; #396
-twitter-types-lens-0.7.2;RefactError ; #396
+twitter-types-0.7.2.2;OK ; 
+twitter-types-lens-0.7.2;OK ; 
 type-aligned-0.9.6;OK ; 
 type-assertions-0.1.0.0;OK ; 
 type-combinators-0.2.4.3;RefactError ; #400
@@ -2186,16 +2186,16 @@ TypeCompose-0.9.12;OK ;
 typed-process-0.1.0.0;OK ; 
 typelits-witnesses-0.2.3.0;OK ; 
 typography-geometry-1.0.0.1;WrongCodeError ; #305
-tz-0.1.2.1;RefactError ; #396
+tz-0.1.2.1;OK ; 
 tzdata-0.1.20161123.0;BuildFailure ; 
 ua-parser-0.7.3;BuildFailure ; 
 uglymemo-0.1.0.1;OK ; 
 unbound-0.5.1;OK ; 
 unbound-generics-0.3.1;OK ; 
 unbounded-delays-0.1.0.10;OK ; 
-uncertain-0.3.1.0;RefactError ; #396
+uncertain-0.3.1.0;RefactError ; #404
 unexceptionalio-0.3.0;OK ; 
-unfoldable-0.9.2;RefactError ; #396
+unfoldable-0.9.2;OK ; 
 unfoldable-restricted-0.0.2;BuildFailure ; 
 unicode-0.0;OK ; 
 unicode-show-0.1.0.2;OK ; 
@@ -2227,7 +2227,7 @@ unordered-containers-0.2.8.0;OK ;
 unsafe-0.0;OK ; 
 uri-bytestring-0.2.3.1;OK ; 
 uri-encode-1.5.0.5;OK ; 
-uri-templater-0.2.1.0;RefactError ; #396
+uri-templater-0.2.1.0;OK ; 
 url-2.1.3;OK ; 
 urlpath-5.0.0.1;OK ; 
 userid-0.1.2.8;OK ; 
@@ -2284,9 +2284,9 @@ wai-middleware-caching-redis-0.2.0.0;OK ;
 wai-middleware-consul-0.1.0.2;OK ; 
 wai-middleware-content-type-0.5.0.1;BuildFailure ; 
 wai-middleware-crowd-0.1.4.2;OK ; 
-wai-middleware-metrics-0.2.4;RefactError ; #396
+wai-middleware-metrics-0.2.4;OK ; 
 wai-middleware-prometheus-0.1.1;OK ; 
-wai-middleware-rollbar-0.3.0;RefactError ; #396
+wai-middleware-rollbar-0.3.0;WrongCodeError ; #398
 wai-middleware-static-0.8.1;BuildFailure ; 
 wai-middleware-throttle-0.2.1.0;OK ; 
 wai-middleware-verbs-0.3.2;OK ; 
@@ -2347,7 +2347,7 @@ word8-0.1.2;OK ;
 wordpass-1.0.0.7;BuildFailure ; 
 Workflow-0.8.3;OK ; 
 wrap-0.0.0;OK ; 
-wreq-0.5.0.1;RefactError ; #396
+wreq-0.5.0.1;OK ; 
 writer-cps-full-0.1.0.0;OK ; 
 writer-cps-lens-0.1.0.1;OK ; 
 writer-cps-morph-0.1.0.2;OK ; 
@@ -2370,7 +2370,7 @@ xlsior-0.1.0.1;BuildFailure ;
 xlsx-0.4.3;OK ; 
 xlsx-tabular-0.2.2;OK ; 
 xml-1.3.14;OK ; 
-xml-basic-0.1.1.3;RefactError ; #396
+xml-basic-0.1.1.3;OK ; 
 xml-conduit-1.4.0.4;OK ; 
 xml-conduit-parse-0.3.1.0;OK ; 
 xml-conduit-writer-0.1.1.1;OK ; 
@@ -2400,12 +2400,12 @@ yesod-auth-hashdb-1.6.1;BuildFailure ;
 yesod-bin-1.5.2.2;RefactError ; #306
 yesod-core-1.4.33;BuildFailure ; 
 yesod-eventsource-1.4.1;OK ; 
-yesod-fay-0.8.0;RefactError ; #396
+yesod-fay-0.8.0;RefactError ; #306
 yesod-form-1.4.11;WrongCodeError ; #302
 yesod-form-richtext-0.1.0.0;OK ; 
 yesod-gitrepo-0.2.1.0;OK ; 
 yesod-gitrev-0.1.0.0;OK ; 
-yesod-markdown-0.11.4;RefactError ; #396
+yesod-markdown-0.11.4;OK ; 
 yesod-newsfeed-1.6;RefactError ; #277
 yesod-persistent-1.4.2;OK ; 
 yesod-sitemap-1.4.0.1;OK ; 
@@ -2432,11 +2432,11 @@ yoga-0.0.0.1;RefactError ; #300
 youtube-0.2.1;OK ; 
 zero-0.1.4;OK ; 
 zeromq4-haskell-0.6.5;BuildFailure ; 
-zip-0.1.10;RefactError ; #396
+zip-0.1.10;OK ; 
 zip-archive-0.3.0.6;BuildFailure ; 
 zippers-0.2.3;OK ; 
-ziptastic-client-0.3.0.2;RefactError ; #396
-ziptastic-core-0.2.0.2;RefactError ; #396
+ziptastic-client-0.3.0.2;OK ; 
+ziptastic-core-0.2.0.2;OK ; 
 zlib-0.6.1.2;RefactError ; #300
 zlib-bindings-0.1.1.5;OK ; 
 zlib-lens-0.1.2.1;OK ; 
