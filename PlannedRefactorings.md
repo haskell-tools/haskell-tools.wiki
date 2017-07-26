@@ -11,5 +11,4 @@ f b a = (a,b)
 g = map (\x -> f x 3) [1,2,3]
 ```
 
- - **Float local bindings**: `floatBinding :: Selector Binding -> Refactoring ()`. *Selection*: A top-level binding, or local binding in a let or where clause. *Operation*: Moves the local binding into the given scope. Only those scopes can be selected where all the uses of the binding are in scope. If the floated definition now needs an existential type signature, it should be generated. *Postcheck*: No name collosion arise in the scope where the binding is moved to. *Used semantic queries*: get all names in scope, expression types
  - **Organize extensions**: `organizeImports :: Refactoring ()`. *Operation*: Removes all unused language extensions and orders them alphabetically. *Used semantic queries*: none. *Note*: need to write a check for usage of each language extension.
