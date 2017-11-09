@@ -15,3 +15,8 @@ The following tests and operations must be done before each
  - Run `stack sdist`. Upload every zip file to [hackage](http://hackage.haskell.org/)
  - Refresh the demo
  - Create a new release on github
+
+## Testing the latest masters
+
+ - For Haskell-tools it is easy. Just clone the repository and install it as described in the [install instructions](https://github.com/haskell-tools/haskell-tools/blob/master/documentation/installation.md#installation-last-build).
+ -  For the Atom integration use the command `apm develop haskell-tools`. This will clone and install the atom integration for developer mode. You can use `atom -d` to run atom in development mode. This way it will not interfere with your normal atom environment.
