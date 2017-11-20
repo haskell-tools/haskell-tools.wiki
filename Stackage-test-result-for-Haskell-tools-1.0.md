@@ -28,7 +28,7 @@ Error code | Error name | Occurrences
 #311 | [ApplicativeDo extension not supported](/haskell-tools/haskell-tools/issues/311) | 9
 #299 | [Performance problems with refactoring some packages](/haskell-tools/haskell-tools/issues/299) | 5
 #453 | [Error while loading: Failed to load interface](/haskell-tools/haskell-tools/issues/453) | 5
-#304 | [Separate the dependency analysis of package components](/haskell-tools/haskell-tools/issues/304) | 4
+#304 | [Separate the dependency analysis of package components](/haskell-tools/haskell-tools/issues/304) | 5
 #341 | [Template Haskell symbol not found](/haskell-tools/haskell-tools/issues/341) | 3
 #303 | [Ambiguous interfaces problem when cabal file needs packages with same modules](/haskell-tools/haskell-tools/issues/303) | 3
 #583 | [Complex TH-based testing failed](/haskell-tools/haskell-tools/issues/583) | 2
@@ -1773,7 +1773,7 @@ psqueues-0.2.4.0;OK ;
 pthread-0.2.0;BuildFailure ; 
 publicsuffix-0.20170802;OK ; 
 pure-io-0.2.1;OK ; 
-pureMD5-2.1.3;RefactError ; #495
+pureMD5-2.1.3;RefactError ; #304
 purescript-bridge-0.11.1.1;OK ; 
 pwstore-fast-2.4.4;OK ; 
 qchas-1.0.1.0;BuildFailure ; 
