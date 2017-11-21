@@ -2,6 +2,7 @@ The following tests and operations must be done before each
 
  - Bump the version.
  - Update CHANGELOG.MD
+ - Run automatic refactorings on the project (`ProjectOrganizeImports`, `ProjectOrganizeExtensions`). Resolve all GHC warnings.
  - Run the unit tests with `stack test`
  - Check that the CI servers also correctly run the tests. Check the result of the last nightly run.
  - Check that the project can be built with latest stackage snapshot.
