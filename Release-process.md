@@ -2,6 +2,7 @@ The following tests and operations must be done before each
 
  1. Bump the version.
  1. Update CHANGELOG.MD
+ 1. Update the demo webpage if needed.
  1. Run automatic refactorings on the project (`ProjectOrganizeImports`, `ProjectOrganizeExtensions`). Resolve all GHC warnings.
  1. Run the unit tests with `stack test`
  1. Check that the CI servers also correctly run the tests. Check the result of the last nightly run.
