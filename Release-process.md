@@ -16,6 +16,7 @@ The following tests and operations must be done before each
  - Run `stack sdist`. Upload every zip file to [hackage](http://hackage.haskell.org/)
  - Refresh the demo
  - Create a new release on github
+ - Release new editor version(s).
 
 ## Testing the latest masters
 
