@@ -17,6 +17,8 @@ The following tests and operations must be done before each
 
  1. Run `stack sdist`. Upload every zip file to [hackage](http://hackage.haskell.org/)
  1. Refresh the demo
+     - Demo server has not too much space, so use `cabal install haskell-tools-demo` instead of stack install.
+     - If new Haskell Platform needs to be installed you should remove the old one entirely.
  1. Create a new release on github
  1. Release new editor version(s).
 
