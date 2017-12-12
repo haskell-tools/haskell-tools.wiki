@@ -72,3 +72,54 @@ A few useful code transformation can also be implemented in our system. For exam
 - **Remove return**: `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
 - **data to newtype**: Convert data to newtype when it has only one constructor with only one field
 - **Prefix to infix**: Convert the prefix usage of a binary operator to infix usage
+
+Simplify and organize constraints.
+
+# Remove the redundant constraints.
+## Trivial
+```
+f :: (A a, A a) => a
+```
+->
+```
+f :: (A a) => a
+```
+## PreConstraints
+```
+class B a => A a where ...
+f :: (A a, B a) => a
+```
+->
+```
+class B a => A a where ...
+f :: (A a) => a
+```
+## InlineTrivial
+```
+type A a = (B a, C a)
+f :: (A a, B a) => a
+```
+->
+```
+type A a = (B a, C a)
+f :: (A a) => a
+```
+## Problems
+* Constraint families
+
+# Remove the unused constraints
+example:
+```
+f :: (Num a, Show a) => a -> a
+f = (*2)
+```
+->
+```
+f :: (Num a) => a -> a
+f = (*2)
+```
+
+# Sorting by any aspect
+### questions
+* what logical aspect?
+* local or global
