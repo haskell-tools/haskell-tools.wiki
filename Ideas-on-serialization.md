@@ -1,0 +1,5 @@
+ - Code transformations should be implemented by simple Haskell AST transformations.
+ - It should not take a noticable overhead on compilation time (max 10% of compilation time).
+   - Only a part of the syntax tree should be updated
+   - Absolute ranges should be treated carefully
+ - Writing out the new version should not be time consuming.
